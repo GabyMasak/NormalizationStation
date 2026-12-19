@@ -171,6 +171,10 @@ function changeBackground(imagePath) {
 async function travelToStation(node) {
     // Update the player's current station
     currentStation = node.station;
+    if (currentStation === "bcnf") {
+        document.getElementById("game-title")
+            .classList.add("game-complete");
+    }
     // Update the map marker
     updateMapMarker();
     // Load the station's dialogue

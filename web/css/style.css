@@ -561,3 +561,9 @@ input:focus-visible {
 #lesson-image-view {
     width: 100%;
 }
+
+#game-title.game-complete {
+    color: #fff4c2;
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+}

@@ -1,40 +1,202 @@
 {
   "start": "welcome",
-
   "dialogue": {
     "welcome": {
       "speaker": "Conductor",
-      "text": "Welcome back to the conductor's cabin, {playerName}! You've made it all the way to Third Normal Form. Now it's time to prepare for our final destination: Boyce-Codd Normal Form!",
+      "text": "Welcome back to the conductor's cabin, {playerName}! You've reached Third Normal Form. Now it's time to prepare for our final destination: Boyce-Codd Normal Form!",
       "type": "continue",
       "background": "images/conductor_cabin.png",
       "next": "review"
     },
-
     "review": {
       "speaker": "Conductor",
-      "text": "Remember, Third Normal Form eliminates problematic dependencies involving non-key attributes. But some tables can still contain unusual functional dependencies that cause redundancy.",
+      "text": "Third Normal Form removes many dependency problems, but a table can satisfy 3NF and still contain redundancy. BCNF uses a stricter rule to catch certain remaining problems.",
       "type": "continue",
       "next": "bcnf_rule"
     },
-
     "bcnf_rule": {
       "speaker": "Conductor",
-      "text": "BCNF strengthens our rules! Every determinant in a non-trivial functional dependency must be a superkey. If a determinant can't uniquely identify a record, we may have a BCNF violation.",
+      "text": "Here's our final rule: for every non-trivial functional dependency, the determinant must be a SUPERKEY! A determinant is the attribute or group of attributes on the left side of a dependency.",
       "type": "continue",
       "next": "candidate_keys"
     },
-
     "candidate_keys": {
       "speaker": "Conductor",
-      "text": "To investigate these problems, we'll need to examine candidate keys carefully. Remember, a candidate key is a minimal set of attributes that uniquely identifies a record.",
+      "text": "Remember, a candidate key is a minimal set of attributes that uniquely identifies a row. A superkey also uniquely identifies a row, but it may contain extra attributes.",
       "type": "continue",
-      "next": "training_preview"
+      "next": "example_intro"
     },
-
-    "training_preview": {
+    "example_intro": {
       "speaker": "Conductor",
-      "text": "Our next challenge will involve students, subjects, and instructors. We'll discover how a table can satisfy 3NF but still violate BCNF!",
-      "type": "end"
+      "text": "Let's examine a Student–Subject–Instructor table. Each instructor teaches exactly one subject, and each student has one instructor for each subject.",
+      "type": "continue",
+      "table": "teaching_bad",
+      "next": "example_keys"
+    },
+    "example_keys": {
+      "speaker": "Conductor",
+      "text": "This table has two candidate keys: StudentID plus SubjectID, and StudentID plus InstructorID. Either combination identifies an enrollment!",
+      "type": "continue",
+      "table": "teaching_bad",
+      "next": "example_dependency"
+    },
+    "example_dependency": {
+      "speaker": "Conductor",
+      "text": "Notice that InstructorID determines SubjectID because each instructor teaches exactly one subject. We write this as InstructorID → SubjectID.",
+      "type": "continue",
+      "table": "teaching_bad",
+      "next": "example_violation"
+    },
+    "example_violation": {
+      "speaker": "Conductor",
+      "text": "But InstructorID alone isn't a superkey! One instructor can teach several students. That's our BCNF violation. The table can still satisfy 3NF because SubjectID belongs to a candidate key.",
+      "type": "continue",
+      "table": "teaching_bad",
+      "next": "challenge_intro"
+    },
+    "challenge_intro": {
+      "speaker": "Conductor",
+      "text": "Now it's your turn, {playerName}! Identify the determinant responsible for the BCNF violation.",
+      "type": "continue",
+      "next": "determinant_challenge"
+    },
+    "determinant_challenge": {
+      "speaker": "Conductor",
+      "text": "Select the column that determines SubjectID but cannot uniquely identify each enrollment.",
+      "type": "column_selection",
+      "table": "teaching_challenge",
+      "question": "Which column is the problematic determinant?",
+      "next": "determinant_success"
+    },
+    "determinant_success": {
+      "speaker": "Conductor",
+      "text": "Correct! InstructorID determines SubjectID, but InstructorID alone is not a superkey of the enrollment table.",
+      "type": "continue",
+      "next": "decomposition_intro"
+    },
+    "decomposition_intro": {
+      "speaker": "Conductor",
+      "text": "To fix this, we can separate instructor-subject assignments from student-instructor enrollments. Let's see if you can choose the correct design!",
+      "type": "continue",
+      "next": "decomposition_challenge"
+    },
+    "decomposition_challenge": {
+      "speaker": "Conductor",
+      "text": "Which decomposition removes the BCNF violation while preserving the original enrollment information?",
+      "type": "table_choice",
+      "question": "Choose the best BCNF decomposition.",
+      "options": [
+        {
+          "label": "Option A: Keep the original table",
+          "description": "Teaching(StudentID, SubjectID, InstructorID)",
+          "correct": false,
+          "feedback": "Not quite! InstructorID still determines SubjectID without being a superkey."
+        },
+        {
+          "label": "Option B: Separate instructor assignments and enrollments",
+          "description": "InstructorSubjects(InstructorID, SubjectID); StudentInstructors(StudentID, InstructorID)",
+          "correct": true,
+          "feedback": "Excellent! InstructorSubjects stores each instructor's subject once, while StudentInstructors records which instructor teaches each student."
+        },
+        {
+          "label": "Option C: Separate students and subjects only",
+          "description": "Students(StudentID); Subjects(SubjectID, InstructorID)",
+          "correct": false,
+          "feedback": "This loses the information about which instructor teaches each student."
+        }
+      ],
+      "next": "show_instructor_subjects"
+    },
+    "show_instructor_subjects": {
+      "speaker": "Conductor",
+      "text": "Our new InstructorSubjects table stores each instructor's subject only once. InstructorID is the primary key because each instructor teaches exactly one subject.",
+      "type": "continue",
+      "table": "instructor_subjects",
+      "next": "show_student_instructors"
+    },
+    "show_student_instructors": {
+      "speaker": "Conductor",
+      "text": "Our StudentInstructors table records which instructor teaches each student. StudentID and InstructorID form a composite primary key, and InstructorID links back to InstructorSubjects.",
+      "type": "continue",
+      "table": "student_instructors",
+      "next": "final_review"
+    },
+    "final_review": {
+      "speaker": "Conductor",
+      "text": "One advanced detail: this decomposition preserves our enrollment information, but the rule allowing only one instructor per student and subject may need an additional database constraint.",
+      "type": "continue",
+      "next": "training_complete"
+    },
+    "training_complete": {
+      "speaker": "Conductor",
+      "text": "Outstanding work, {playerName}! You've mastered our final training challenge. You understand why BCNF requires every determinant to be a superkey!",
+      "type": "continue",
+      "next": "departure"
+    },
+    "departure": {
+      "speaker": "Conductor",
+      "text": "You've earned your ticket to Boyce-Codd Normal Form Station! All aboard for our final stop!",
+      "type": "depart_station",
+      "buttonText": "🚂 Arrive at BCNF Station",
+      "station": "bcnf",
+      "nextFile": "station_bcnf.json"
+    }
+  },
+  "tables": {
+    "teaching_bad": {
+      "columns": [
+        "StudentID",
+        "SubjectID",
+        "InstructorID"
+      ],
+      "rows": [
+        ["S101", "DB201", "I10"],
+        ["S102", "DB201", "I10"],
+        ["S103", "CS101", "I20"],
+        ["S101", "CS101", "I20"],
+        ["S104", "DB201", "I30"]
+      ],
+      "invalidColumns": [2]
+    },
+    "teaching_challenge": {
+      "columns": [
+        "StudentID",
+        "SubjectID",
+        "InstructorID"
+      ],
+      "rows": [
+        ["S201", "DB201", "I10"],
+        ["S202", "DB201", "I10"],
+        ["S203", "CS101", "I20"],
+        ["S204", "DB201", "I30"]
+      ],
+      "correctColumns": [2]
+    },
+    "instructor_subjects": {
+      "columns": [
+        "InstructorID (PK)",
+        "SubjectID"
+      ],
+      "rows": [
+        ["I10", "DB201"],
+        ["I20", "CS101"],
+        ["I30", "DB201"]
+      ],
+      "validColumns": [0]
+    },
+    "student_instructors": {
+      "columns": [
+        "StudentID (PK)",
+        "InstructorID (PK, FK)"
+      ],
+      "rows": [
+        ["S101", "I10"],
+        ["S102", "I10"],
+        ["S103", "I20"],
+        ["S101", "I20"],
+        ["S104", "I30"]
+      ],
+      "validColumns": [0, 1]
     }
   }
 }

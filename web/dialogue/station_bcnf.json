@@ -1,0 +1,35 @@
+{
+  "start": "arrival",
+  "dialogue": {
+    "arrival": {
+      "speaker": "Conductor",
+      "text": "We've made it, {playerName}! Welcome to Boyce-Codd Normal Form Station, the final destination on our Normalization Express!",
+      "type": "continue",
+      "background": "images/platform_BCNF.png",
+      "next": "celebration"
+    },
+    "celebration": {
+      "speaker": "Conductor",
+      "text": "What a journey! You've traveled from Unnormalized Station through First, Second, and Third Normal Form, all the way to BCNF!",
+      "type": "continue",
+      "next": "review"
+    },
+    "review": {
+      "speaker": "Conductor",
+      "text": "Let's review your achievements. You've learned about primary keys, atomicity, repeating groups, partial dependencies, transitive dependencies, and the importance of superkeys!",
+      "type": "continue",
+      "next": "bcnf_summary"
+    },
+    "bcnf_summary": {
+      "speaker": "Conductor",
+      "text": "And our final rule? Every determinant of a non-trivial functional dependency must be a superkey. That's what makes BCNF stricter than Third Normal Form!",
+      "type": "continue",
+      "next": "graduation"
+    },
+    "graduation": {
+      "speaker": "Conductor",
+      "text": "Congratulations, {playerName}! You've completed NormalizationStation training. It's my pleasure to recognize you as a Master Conductor of Database Normalization!",
+      "type": "end"
+    }
+  }
+}
