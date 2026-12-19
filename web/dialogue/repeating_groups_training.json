@@ -101,15 +101,18 @@
 
     "rg_training_complete": {
       "speaker": "Conductor",
-      "text": "Fantastic work, {playerName}! You've completed all three training activities: Primary Keys, Atomicity, and Repeating Groups. You're ready to travel to First Normal Form Station!",
+      "text": "Outstanding work, {playerName}! You've completed all three training activities: Primary Keys, Atomicity, and Repeating Groups. You've earned your ticket to First Normal Form Station!",
       "type": "continue",
       "next": "rg_departure"
     },
 
     "rg_departure": {
       "speaker": "Conductor",
-      "text": "All aboard! Our first destination is 1NF Station. Let's get this train moving!",
-      "type": "end"
+      "text": "All aboard! Next stop: First Normal Form Station! Are you ready to see what your hard work has accomplished?",
+      "type": "depart_station",
+      "buttonText": "🚂 Arrive at 1NF Station",
+      "station": "1nf",
+      "nextFile": "station_1nf.json"
     }
   },
 

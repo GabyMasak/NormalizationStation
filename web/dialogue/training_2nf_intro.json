@@ -1,0 +1,21 @@
+{
+  "start": "welcome_2nf",
+
+  "dialogue": {
+
+    "welcome_2nf": {
+      "speaker": "Conductor",
+      "text": "Welcome back to the conductor's cabin, {playerName}! You've conquered First Normal Form, but our journey is far from over!",
+      "type": "continue",
+      "background": "images/conductor_cabin.png",
+      "next": "preview_2nf"
+    },
+
+    "preview_2nf": {
+      "speaker": "Conductor",
+      "text": "To reach Second Normal Form, we'll need to understand something called a partial dependency. Don't worry, we'll take it one step at a time!",
+      "type": "end"
+    }
+
+  }
+}

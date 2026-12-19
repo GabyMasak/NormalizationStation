@@ -1,0 +1,80 @@
+{
+  "start": "arrival",
+
+  "dialogue": {
+
+    "arrival": {
+      "speaker": "Conductor",
+      "text": "We've made it, {playerName}! Welcome to First Normal Form Station! You've successfully completed your first stage of database normalization training!",
+      "type": "continue",
+      "background": "images/platform_1NF.png",
+      "next": "review_intro"
+    },
+
+    "review_intro": {
+      "speaker": "Conductor",
+      "text": "Before we continue, let's review what makes a relational database table meet our First Normal Form requirements.",
+      "type": "continue",
+      "next": "review_primary_key"
+    },
+
+    "review_primary_key": {
+      "speaker": "Conductor",
+      "text": "First, we need a PRIMARY KEY to identify each record. Remember our two rules? Every primary key must be UNIQUE, with no duplicate key values, and REQUIRED, with no NULL values. A primary key can be simple or composite!",
+      "type": "continue",
+      "next": "review_atomicity"
+    },
+
+    "review_atomicity": {
+      "speaker": "Conductor",
+      "text": "Second, ATOMICITY! Each cell should contain one value, not a collection of separate values. If a student takes three courses, we shouldn't cram all three course codes into one cell!",
+      "type": "continue",
+      "next": "review_repeating_groups"
+    },
+
+    "review_repeating_groups": {
+      "speaker": "Conductor",
+      "text": "Third, NO REPEATING GROUPS! Instead of columns like Course1, Course2, and Course3, we organize those course enrollments into separate rows in an appropriate related table.",
+      "type": "continue",
+      "next": "review_summary"
+    },
+
+    "review_summary": {
+      "speaker": "Conductor",
+      "text": "So remember our three checkpoints: PRIMARY KEY, ATOMIC VALUES, and NO REPEATING GROUPS. These are the rules we've practiced on our journey to 1NF!",
+      "type": "continue",
+      "next": "normalization_process"
+    },
+
+    "normalization_process": {
+      "speaker": "Conductor",
+      "text": "Here's something important about normalization, {playerName}. As we move through the Normal Forms, we'll often take larger tables and break them into smaller, better-organized tables.",
+      "type": "continue",
+      "next": "normalization_relationships"
+    },
+
+    "normalization_relationships": {
+      "speaker": "Conductor",
+      "text": "But we don't want to lose information! Those smaller tables stay connected through relationships, often using primary keys and foreign keys. That helps us organize information without losing track of how everything fits together.",
+      "type": "continue",
+      "next": "next_station_intro"
+    },
+
+    "next_station_intro": {
+      "speaker": "Conductor",
+      "text": "Now that we've reached 1NF, our next destination is Second Normal Form Station, also known as 2NF. There, we'll tackle another important database design challenge!",
+      "type": "continue",
+      "next": "ready_for_2nf"
+    },
+
+    "ready_for_2nf": {
+      "speaker": "Conductor",
+      "text": "What do you say, {playerName}? Are you ready to return to the conductor's cabin and learn what it takes to reach Second Normal Form?",
+      "type": "begin_training",
+      "buttonText": "🚂 Begin 2NF Training",
+      "background": "images/platform_1NF.png",
+      "nextFile": "training_2nf_intro.json"
+    }
+
+  }
+}

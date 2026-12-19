@@ -84,6 +84,9 @@ const trainingFeedback =
 const trainingActions =
     document.getElementById("training-actions");
 
+const actionButton =
+    document.getElementById("action-button");
+
 const stationPositions = {
 
     unnorm: {
@@ -159,6 +162,28 @@ function changeBackground(imagePath) {
         `url("${imagePath}")`;
 }
 
+async function travelToStation(node) {
+    // Update the player's current station
+    currentStation = node.station;
+    // Update the map marker
+    updateMapMarker();
+    // Load the station's dialogue
+    if (node.nextFile) {
+        await loadDialogue(node.nextFile);
+    }
+}
+
+async function beginTraining(node) {
+    // Return to the conductor's cabin
+    changeBackground(
+        "images/conductor_cabin.png"
+    );
+    // Load the next training dialogue
+    if (node.nextFile) {
+        await loadDialogue(node.nextFile);
+    }
+}
+
 // Display a dialogue node
 function showNode(nodeId) {
     const node = dialogueData.dialogue[nodeId];
@@ -201,6 +226,7 @@ function showNode(nodeId) {
     nameSection.hidden = true;
     choiceSection.hidden = true;
     beginJourneyButton.hidden = true;
+    actionButton.hidden = true;
 
     // Display controls based on node type
     switch (node.type) {
@@ -242,8 +268,23 @@ function showNode(nodeId) {
         case "table_choice":
             showTableChoiceChallenge(node);
             break;
-    }
 
+        case "depart_station":
+            actionButton.textContent =
+                node.buttonText || "Depart";
+            actionButton.hidden = false;
+            actionButton.onclick = () =>
+                travelToStation(node);
+            break;
+
+        case "begin_training":
+            actionButton.textContent =
+                node.buttonText || "Begin Training";
+            actionButton.hidden = false;
+            actionButton.onclick = () =>
+                beginTraining(node);
+            break;
+    }
 }
 
 
