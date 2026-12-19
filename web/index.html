@@ -18,6 +18,71 @@
         🚂 NormalizationStation
     </header>
 
+    <!-- Game toolbar -->
+    <nav id="game-toolbar" aria-label="Game tools" hidden>
+
+        <button id="map-button" type="button">
+            🗺️ Map
+        </button>
+
+        <button id="reference-button" type="button">
+            📚 Quick Reference
+        </button>
+
+    </nav>
+
+    <!-- Map and Quick Reference viewer -->
+    <section id="tool-overlay" hidden
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="tool-title">
+
+        <div id="tool-panel">
+
+            <h2 id="tool-title"></h2>
+
+            <div id="tool-content">
+
+                <div id="map-view" hidden>
+
+                    <div id="map-container">
+
+                        <img
+                                id="station-map"
+                                src="images/map_platforms_basic.png"
+                                alt="Map of the Normal Form Stations"
+                        >
+
+                        <img
+                                id="location-marker"
+                                src="images/you_are_here.png"
+                                alt="You are here!"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div id="reference-view" hidden>
+
+                    <img
+                            id="reference-image"
+                            src="images/NF_summary.png"
+                            alt="Normal Forms quick reference"
+                    >
+
+                </div>
+
+            </div>
+
+            <button id="back-button" type="button">
+                ← Back
+            </button>
+
+        </div>
+
+    </section>
+
     <img
             id="conductor"
             src="images/train_conductor.png"
@@ -61,6 +126,12 @@
 
         <button id="continue-button">
             Continue ➜
+        </button>
+
+        <button id="begin-journey-button"
+                type="button"
+                hidden>
+            🚂 Begin Journey
         </button>
 
     </section>

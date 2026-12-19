@@ -146,12 +146,46 @@
       "text": "Welcome aboard, {playerName}! This is the conductor's cabin, where we'll prepare for each stop along our journey.",
       "type": "continue",
       "background": "images/conductor_cabin.png",
-      "next": "cabin_introduction"
+      "next": "tools_introduction"
     },
 
-    "cabin_introduction": {
+    "tools_introduction": {
       "speaker": "Conductor",
-      "text": "Our first destination is First Normal Form Station, also known as 1NF. Ready to see what it takes to get a database table on the right track?",
+      "text": "Before we set off, let me show you a couple of handy tools you'll have throughout your journey!",
+      "type": "continue",
+      "next": "map_explanation"
+    },
+
+    "map_explanation": {
+      "speaker": "Conductor",
+      "text": "First is your Map! Click the Map button in the upper-right corner to see all the Normal Form Stations. The 'You are here!' marker shows your current location.",
+      "type": "continue",
+      "next": "reference_explanation"
+    },
+
+    "reference_explanation": {
+      "speaker": "Conductor",
+      "text": "Next is your Quick Reference! Click that button whenever you need a reminder about the Normal Forms and their rules.",
+      "type": "continue",
+      "next": "back_explanation"
+    },
+
+    "back_explanation": {
+      "speaker": "Conductor",
+      "text": "Both tools have a Back button that returns you to our conversation. Feel free to use these tools whenever you need them!",
+      "type": "continue",
+      "next": "journey_question"
+    },
+
+    "journey_question": {
+      "speaker": "Conductor",
+      "text": "Now then, {playerName}, are you ready to begin your journey to First Normal Form Station?",
+      "type": "begin_journey"
+    },
+
+    "journey_started": {
+      "speaker": "Conductor",
+      "text": "All aboard! Next stop: First Normal Form Station! Let's get those database tables on the right track!",
       "type": "end"
     }
 
