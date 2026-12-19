@@ -56,8 +56,9 @@
     },
     "atomicity_complete": {
       "speaker": "Conductor",
-      "text": "You've mastered another important concept, {playerName}! Primary keys? Check! Atomic values? Check! Next, we'll investigate repeating groups before our train can depart for First Normal Form Station!",
-      "type": "end"
+      "text": "Excellent work, {playerName}! You've mastered atomicity. Now let's tackle repeating groups, our final training challenge before reaching First Normal Form Station!",
+      "type": "continue",
+      "nextFile": "repeating_groups_training.json"
     }
   },
   "tables": {

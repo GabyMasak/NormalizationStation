@@ -8,6 +8,7 @@ let currentNode = null;
 // Current player location
 let currentStation = "unnorm";
 let selectedCells = new Set();
+let selectedColumns = new Set();
 
 const dialogueText =
     document.getElementById("dialogue-text");
@@ -233,6 +234,14 @@ function showNode(nodeId) {
         case "cell_selection":
             showCellSelectionChallenge(node);
             break;
+
+        case "column_selection":
+            showColumnSelectionChallenge(node);
+            break;
+
+        case "table_choice":
+            showTableChoiceChallenge(node);
+            break;
     }
 
 }
@@ -345,10 +354,15 @@ function renderTrainingTable(tableId) {
     const headerRow =
         document.createElement("tr");
 
-    tableData.columns.forEach(column => {
+    tableData.columns.forEach((column, index) => {
         const th =
             document.createElement("th");
         th.textContent = column;
+        if (
+            tableData.invalidColumns?.includes(index)
+        ) {
+            th.classList.add("invalid-column");
+        }
         headerRow.appendChild(th);
     });
 
@@ -591,6 +605,194 @@ function checkTrainingAnswer(answer, node) {
             "#ffb3a7";
     }
 }
+
+function showColumnSelectionChallenge(node) {
+    selectedColumns.clear();
+    trainingInstructions.textContent =
+        node.question;
+    trainingActions.innerHTML = "";
+    const headers =
+        trainingTableContainer.querySelectorAll(
+            "thead th"
+        );
+
+    headers.forEach((header, index) => {
+        header.classList.add(
+            "selectable-column"
+        );
+        header.tabIndex = 0;
+        header.setAttribute("role", "button");
+        header.setAttribute("aria-pressed", "false");
+        function toggleColumn() {
+            if (selectedColumns.has(index)) {
+                selectedColumns.delete(index);
+                header.classList.remove(
+                    "selected-column"
+                );
+                header.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+            } else {
+                selectedColumns.add(index);
+                header.classList.add(
+                    "selected-column"
+                );
+                header.setAttribute(
+                    "aria-pressed",
+                    "true"
+                );
+            }
+        }
+
+        header.addEventListener(
+            "click",
+            toggleColumn
+        );
+
+        header.addEventListener(
+            "keydown",
+            event => {
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+                    event.preventDefault();
+                    toggleColumn();
+                }
+            }
+        );
+    });
+
+    const checkButton =
+        document.createElement("button");
+    checkButton.textContent =
+        "Check Answers";
+    checkButton.addEventListener(
+        "click",
+        () => checkColumnSelections(node)
+    );
+    trainingActions.appendChild(checkButton);
+}
+
+function checkColumnSelections(node) {
+    const tableData =
+        dialogueData.tables[node.table];
+    const correctColumns =
+        new Set(tableData.correctColumns);
+    const allCorrect =
+        selectedColumns.size === correctColumns.size &&
+        [...selectedColumns].every(
+            index => correctColumns.has(index)
+        );
+
+    const headers =
+        trainingTableContainer.querySelectorAll(
+            "thead th"
+        );
+
+    headers.forEach((header, index) => {
+        header.classList.remove(
+            "correct-column",
+            "incorrect-column"
+        );
+        if (selectedColumns.has(index)) {
+            if (correctColumns.has(index)) {
+                header.classList.add(
+                    "correct-column"
+                );
+            } else {
+                header.classList.add(
+                    "incorrect-column"
+                );
+            }
+        }
+    });
+
+    if (allCorrect) {
+        trainingFeedback.textContent =
+            "Excellent! You identified every repeating column!";
+        trainingFeedback.style.color =
+            "#8be9a0";
+        trainingActions.innerHTML = "";
+        const nextButton =
+            document.createElement("button");
+        nextButton.textContent =
+            "Continue ➜";
+        nextButton.addEventListener(
+            "click",
+            () => showNode(node.next)
+        );
+        trainingActions.appendChild(nextButton);
+    } else {
+        trainingFeedback.textContent =
+            "Not quite! Look for columns that store " +
+            "the same type of information in numbered slots.";
+        trainingFeedback.style.color =
+            "#ffb3a7";
+    }
+}
+
+function showTableChoiceChallenge(node) {
+    trainingPanel.hidden = false;
+    trainingTitle.textContent =
+        "Repeating Groups Challenge";
+
+    trainingInstructions.textContent =
+        node.question;
+
+    trainingTableContainer.innerHTML = "";
+    trainingActions.innerHTML = "";
+    node.options.forEach(option => {
+        const button =
+            document.createElement("button");
+
+        button.className =
+            "table-choice-option";
+
+        const title =
+            document.createElement("strong");
+
+        title.textContent =
+            option.label;
+
+        const description =
+            document.createElement("span");
+
+        description.textContent =
+            option.description;
+        button.appendChild(title);
+        button.appendChild(description);
+        button.addEventListener(
+            "click",
+            () => checkTableChoice(option, node)
+        );
+        trainingActions.appendChild(button);
+    });
+}
+
+function checkTableChoice(option, node) {
+    trainingFeedback.textContent =
+        option.feedback;
+    if (option.correct) {
+        trainingFeedback.style.color =
+            "#8be9a0";
+        trainingActions.innerHTML = "";
+        const nextButton =
+            document.createElement("button");
+        nextButton.textContent =
+            "Continue ➜";
+        nextButton.addEventListener(
+            "click",
+            () => showNode(node.next)
+        );
+        trainingActions.appendChild(nextButton);
+    } else {
+        trainingFeedback.style.color =
+            "#ffb3a7";
+    }
+}
+
 
 // Event listeners
 

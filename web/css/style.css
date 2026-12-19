@@ -473,3 +473,80 @@ input:focus-visible {
     outline: 3px solid #1d77cf;
     outline-offset: -3px;
 }
+
+/* ==================================
+   REPEATING GROUPS TRAINING
+================================== */
+
+.training-table th.selectable-column {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.training-table th.selectable-column:hover {
+    background: #37698d;
+}
+
+.training-table th.selected-column {
+    background: #d4aa58;
+    color: #202020;
+}
+
+.training-table th.correct-column {
+    background: #2e8540;
+    color: white;
+}
+
+.training-table th.incorrect-column {
+    background: #a83232;
+    color: white;
+}
+
+.training-table th.invalid-column {
+    background: #a83232;
+    color: white;
+}
+
+.training-table th:focus-visible {
+    outline: 3px solid #f6d27a;
+    outline-offset: -3px;
+}
+
+.table-choice-option {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 10px;
+
+    background: #244765;
+    color: white;
+
+    border: 2px solid #d4aa58;
+    border-radius: 10px;
+
+    padding: 14px;
+}
+
+.table-choice-option:hover {
+    background: #37698d;
+}
+
+.table-choice-option strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.table-choice-option span {
+    display: block;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+#training-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#training-actions button {
+    white-space: normal;
+}

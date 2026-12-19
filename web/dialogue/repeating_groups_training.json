@@ -1,0 +1,165 @@
+{
+  "start": "rg_welcome",
+
+  "dialogue": {
+    "rg_welcome": {
+      "speaker": "Conductor",
+      "text": "Outstanding work, {playerName}! You've learned about primary keys and atomicity. Now there's one final obstacle before we reach First Normal Form Station: REPEATING GROUPS!",
+      "type": "continue",
+      "next": "rg_definition"
+    },
+
+    "rg_definition": {
+      "speaker": "Conductor",
+      "text": "A repeating group happens when a table uses multiple columns to store repeated instances of the same kind of information. Think of it like building a separate train car for every passenger instead of letting passengers occupy rows of seats!",
+      "type": "continue",
+      "next": "rg_example_bad"
+    },
+
+    "rg_example_bad": {
+      "speaker": "Conductor",
+      "text": "Look at this Students table. Course1, Course2, and Course3 all store the same kind of information: courses taken by a student. These numbered columns form a repeating group!",
+      "type": "continue",
+      "table": "bad_courses",
+      "next": "rg_problem"
+    },
+
+    "rg_problem": {
+      "speaker": "Conductor",
+      "text": "What happens when Alex enrolls in a fourth course? We'd need to add another column! And students taking fewer courses leave empty spaces. That's not a flexible design.",
+      "type": "continue",
+      "table": "bad_courses",
+      "next": "rg_solution"
+    },
+
+    "rg_solution": {
+      "speaker": "Conductor",
+      "text": "Instead, we can create an Enrollments table with one row per student-course combination. Each enrollment becomes its own record, and we can add more courses without adding more columns!",
+      "type": "continue",
+      "table": "good_enrollments",
+      "next": "rg_solution_keys"
+    },
+
+    "rg_solution_keys": {
+      "speaker": "Conductor",
+      "text": "Notice something familiar? StudentID and CourseID work together as a composite primary key. We can also keep student names in a separate Students table, linked through StudentID.",
+      "type": "continue",
+      "table": "good_enrollments",
+      "next": "rg_challenge_intro"
+    },
+
+    "rg_challenge_intro": {
+      "speaker": "Conductor",
+      "text": "Time for your final training challenge! First, identify the repeating columns in a table. Then, choose the design that removes the repeating group while preserving the information.",
+      "type": "continue",
+      "next": "rg_column_challenge"
+    },
+
+    "rg_column_challenge": {
+      "speaker": "Conductor",
+      "text": "Examine this Orders table. Click every column header that belongs to the repeating group. When you're ready, press Check Answers!",
+      "type": "column_selection",
+      "table": "challenge_orders",
+      "question": "Select every column belonging to the repeating group.",
+      "next": "rg_column_success"
+    },
+
+    "rg_column_success": {
+      "speaker": "Conductor",
+      "text": "Excellent! Product1, Product2, and Product3 are all repeated versions of the same attribute. Now let's see whether you can fix the design!",
+      "type": "continue",
+      "next": "rg_table_challenge"
+    },
+
+    "rg_table_challenge": {
+      "speaker": "Conductor",
+      "text": "Which design correctly removes the repeating product columns while preserving the relationship between orders and products?",
+      "type": "table_choice",
+      "question": "Choose the best normalized design.",
+      "options": [
+        {
+          "label": "Option A: Keep the original columns",
+          "description": "Orders(OrderID, CustomerID, Product1, Product2, Product3)",
+          "correct": false,
+          "feedback": "Not quite! Product1, Product2, and Product3 are still repeating columns."
+        },
+        {
+          "label": "Option B: Store all products in one cell",
+          "description": "Orders(OrderID, CustomerID, Products)",
+          "correct": false,
+          "feedback": "That would move the problem into a single cell containing multiple product values. Remember atomicity!"
+        },
+        {
+          "label": "Option C: Create a related OrderItems table",
+          "description": "Orders(OrderID, CustomerID) and OrderItems(OrderID, ProductID)",
+          "correct": true,
+          "feedback": "Correct! Each order-product relationship becomes its own row. OrderID and ProductID form a composite key for this simplified example."
+        }
+      ],
+      "next": "rg_training_complete"
+    },
+
+    "rg_training_complete": {
+      "speaker": "Conductor",
+      "text": "Fantastic work, {playerName}! You've completed all three training activities: Primary Keys, Atomicity, and Repeating Groups. You're ready to travel to First Normal Form Station!",
+      "type": "continue",
+      "next": "rg_departure"
+    },
+
+    "rg_departure": {
+      "speaker": "Conductor",
+      "text": "All aboard! Our first destination is 1NF Station. Let's get this train moving!",
+      "type": "end"
+    }
+  },
+
+  "tables": {
+    "bad_courses": {
+      "columns": [
+        "StudentID (PK)",
+        "StudentName",
+        "Course1",
+        "Course2",
+        "Course3"
+      ],
+      "rows": [
+        ["101", "Alex", "CS101", "DB201", "MATH101"],
+        ["102", "Jordan", "CS101", "NULL", "NULL"],
+        ["103", "Taylor", "DB201", "CS301", "NULL"]
+      ],
+      "invalidColumns": [2, 3, 4]
+    },
+
+    "good_enrollments": {
+      "columns": [
+        "StudentID (PK)",
+        "CourseID (PK)"
+      ],
+      "rows": [
+        ["101", "CS101"],
+        ["101", "DB201"],
+        ["101", "MATH101"],
+        ["102", "CS101"],
+        ["103", "DB201"],
+        ["103", "CS301"]
+      ],
+      "validColumns": [0, 1]
+    },
+
+    "challenge_orders": {
+      "columns": [
+        "OrderID (PK)",
+        "CustomerID",
+        "Product1",
+        "Product2",
+        "Product3"
+      ],
+      "rows": [
+        ["501", "C101", "P10", "P20", "P30"],
+        ["502", "C102", "P20", "NULL", "NULL"],
+        ["503", "C103", "P10", "P40", "NULL"]
+      ],
+      "correctColumns": [2, 3, 4]
+    }
+  }
+}
