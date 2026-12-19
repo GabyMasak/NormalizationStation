@@ -49,15 +49,12 @@ body {
 
 #conductor {
     position: absolute;
-
-    bottom: 170px;
-    left: 4%;
-
-    height: 65%;
+    bottom: 80px;
+    left: -3%;
+    height: 70%;
     max-width: 48%;
     object-fit: contain;
     object-position: bottom;
-
     z-index: 1;
 
     filter: drop-shadow(4px 6px 8px #000);

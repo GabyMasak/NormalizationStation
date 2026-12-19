@@ -27,6 +27,10 @@ const nameSubmit =
 const choiceSection =
     document.getElementById("choice-section");
 
+const gameContainer =
+    document.getElementById("game-container");
+
+
 
 // Load dialogue from JSON
 
@@ -63,9 +67,7 @@ async function loadDialogue(filename) {
 
 
 // Replace dialogue variables
-
 function formatDialogue(text) {
-
     return text.replaceAll(
         "{playerName}",
         playerName
@@ -73,13 +75,15 @@ function formatDialogue(text) {
 
 }
 
+// Change the scene background
+function changeBackground(imagePath) {
+    gameContainer.style.backgroundImage =
+        `url("${imagePath}")`;
+}
 
 // Display a dialogue node
-
 function showNode(nodeId) {
-
     const node = dialogueData.dialogue[nodeId];
-
     if (!node) {
         console.error(
             "Dialogue node not found:",
@@ -87,25 +91,23 @@ function showNode(nodeId) {
         );
         return;
     }
-
     currentNode = node;
-
+    // Change background if this dialogue node specifies one
+    if (node.background) {
+        changeBackground(node.background);
+    }
     speakerName.textContent =
         node.speaker;
-
     dialogueText.textContent =
         formatDialogue(node.text);
 
     // Hide all interaction controls
-
     continueButton.hidden = true;
     nameSection.hidden = true;
     choiceSection.hidden = true;
 
     // Display controls based on node type
-
     switch (node.type) {
-
         case "continue":
             continueButton.hidden = false;
             break;

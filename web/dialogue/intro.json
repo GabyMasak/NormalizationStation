@@ -1,23 +1,40 @@
 {
   "start": "welcome",
+
   "dialogue": {
+
     "welcome": {
       "speaker": "Conductor",
       "text": "All aboard the Normalization Express! Welcome to NormalizationStation, where messy database tables get back on track!",
+      "type": "continue",
+      "background": "images/platform_unnorm.png",
+      "next": "current_station"
+    },
+
+    "current_station": {
+      "speaker": "Conductor",
+      "text": "You're currently standing at Unnormalized Station, the starting point of our journey. Around here, database tables can be a little... disorganized!",
+      "type": "continue",
+      "next": "journey_explanation"
+    },
+
+    "journey_explanation": {
+      "speaker": "Conductor",
+      "text": "Together, we'll travel through the Normal Form Stations, learning how to transform messy relational database tables into well-organized ones. Each station will teach you something new!",
       "type": "continue",
       "next": "introduction"
     },
 
     "introduction": {
       "speaker": "Conductor",
-      "text": "I'm your conductor, and I'll be guiding you through your training. But first, what should I call you?",
+      "text": "I'll be your conductor and guide throughout this journey. But first, what should I call you?",
       "type": "name_input",
       "next": "greeting"
     },
 
     "greeting": {
       "speaker": "Conductor",
-      "text": "Pleasure to meet you, {playerName}! Before we leave the station, I have one important question.",
+      "text": "Pleasure to meet you, {playerName}! Before we leave Unnormalized Station, I have one important question.",
       "type": "continue",
       "next": "normalization_question"
     },
@@ -42,29 +59,101 @@
 
     "yes_response": {
       "speaker": "Conductor",
-      "text": "Excellent, {playerName}! Then you probably know that normalization helps reduce duplicate data and prevents inconsistencies. Let's put that knowledge to work!",
+      "text": "Excellent, {playerName}! Sounds like you've already learned a thing or two about keeping databases organized!",
       "type": "continue",
-      "next": "training_start"
+      "next": "yes_reinforcement"
+    },
+
+    "yes_reinforcement": {
+      "speaker": "Conductor",
+      "text": "As you know, normalization helps reduce unnecessary data duplication and prevents problems when information is added, updated, or deleted. Let's put that knowledge to work!",
+      "type": "continue",
+      "next": "yes_boarding"
+    },
+
+    "yes_boarding": {
+      "speaker": "Conductor",
+      "text": "Well then, trainee, your seat is waiting! Step aboard the Normalization Express and make yourself comfortable in the conductor's cabin.",
+      "type": "continue",
+      "next": "cabin_arrival"
     },
 
     "no_response": {
       "speaker": "Conductor",
-      "text": "No worries, {playerName}! That's exactly why you're here. Normalization helps organize database tables, reduce unnecessary duplication, and keep information consistent. We'll learn together!",
+      "text": "Not to worry, {playerName}! Every great database designer starts somewhere. Let me explain a few things before we leave the station.",
       "type": "continue",
-      "next": "training_start"
+      "next": "normalization_definition"
     },
 
-    "training_start": {
+    "normalization_definition": {
       "speaker": "Conductor",
-      "text": "Your training journey is about to begin, {playerName}! Our first stop will be the First Normal Form station.",
+      "text": "Database normalization is the process of organizing data into related tables using rules called Normal Forms. The goal is to reduce unnecessary duplication and improve data integrity.",
       "type": "continue",
-      "next": "intro_complete"
+      "next": "normalization_why"
     },
 
-    "intro_complete": {
+    "normalization_why": {
       "speaker": "Conductor",
-      "text": "All aboard! Next stop: First Normal Form!",
+      "text": "Imagine a database storing information about students and the courses they're taking. What if every enrollment record repeated the student's address and phone number?",
+      "type": "continue",
+      "next": "normalization_example_update"
+    },
+
+    "normalization_example_update": {
+      "speaker": "Conductor",
+      "text": "If a student changes their phone number, we'd have to update every enrollment record! Miss just one, and the database could contain conflicting information. That's called an update anomaly.",
+      "type": "continue",
+      "next": "normalization_example_insert"
+    },
+
+    "normalization_example_insert": {
+      "speaker": "Conductor",
+      "text": "Here's another problem: suppose we want to add a new course, but nobody has enrolled yet. A poorly designed table might prevent us from recording that course without inventing enrollment information. That's an insertion anomaly!",
+      "type": "continue",
+      "next": "normalization_example_delete"
+    },
+
+    "normalization_example_delete": {
+      "speaker": "Conductor",
+      "text": "And imagine deleting the last enrollment for a course, only to accidentally lose the course's information too! That's a deletion anomaly. Quite a mess, wouldn't you say?",
+      "type": "continue",
+      "next": "normalization_solution"
+    },
+
+    "normalization_solution": {
+      "speaker": "Conductor",
+      "text": "Normalization helps us avoid these problems by organizing information into appropriate tables and connecting them through relationships.",
+      "type": "continue",
+      "next": "normalization_reassurance"
+    },
+
+    "normalization_reassurance": {
+      "speaker": "Conductor",
+      "text": "Don't worry about memorizing everything right now! As we travel through the Normal Form Stations, you'll learn the rules step by step and practice applying them yourself.",
+      "type": "continue",
+      "next": "no_boarding"
+    },
+
+    "no_boarding": {
+      "speaker": "Conductor",
+      "text": "Now that you've had your first lesson, it's time to begin your training! Come aboard the Normalization Express and join me in the conductor's cabin.",
+      "type": "continue",
+      "next": "cabin_arrival"
+    },
+
+    "cabin_arrival": {
+      "speaker": "Conductor",
+      "text": "Welcome aboard, {playerName}! This is the conductor's cabin, where we'll prepare for each stop along our journey.",
+      "type": "continue",
+      "background": "images/conductor_cabin.png",
+      "next": "cabin_introduction"
+    },
+
+    "cabin_introduction": {
+      "speaker": "Conductor",
+      "text": "Our first destination is First Normal Form Station, also known as 1NF. Ready to see what it takes to get a database table on the right track?",
       "type": "end"
     }
+
   }
 }
