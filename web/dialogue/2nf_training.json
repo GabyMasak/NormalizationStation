@@ -206,7 +206,7 @@
       "speaker": "Conductor",
       "text": "Take a look at this special route on our map! It shows how some tables can travel straight from First Normal Form to Second Normal Form without additional changes.",
       "type": "show_image",
-      "image": "images/map_platform_shortcut.png",
+      "image": "images/map_simplePK_shortcut.png",
       "imageTitle": "The Simple Primary Key Shortcut",
       "next": "shortcut_explanation"
     },

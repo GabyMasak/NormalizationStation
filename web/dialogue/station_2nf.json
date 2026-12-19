@@ -4,9 +4,74 @@
   "dialogue": {
     "arrival": {
       "speaker": "Conductor",
-      "text": "Welcome to Second Normal Form Station, {playerName}! You've successfully learned how to eliminate partial dependencies. Our next destination will be Third Normal Form Station!",
-      "type": "end",
-      "background": "images/conductor_cabin.png"
+      "text": "We've arrived, {playerName}! Welcome to Second Normal Form Station! You've learned how to spot partial dependencies and reorganize tables to eliminate them.",
+      "type": "continue",
+      "background": "images/platform_2NF.png",
+      "next": "celebration"
+    },
+
+    "celebration": {
+      "speaker": "Conductor",
+      "text": "Another station conquered! You're becoming quite the database designer. Let's take a moment to review what you've accomplished.",
+      "type": "continue",
+      "next": "review_1nf"
+    },
+
+    "review_1nf": {
+      "speaker": "Conductor",
+      "text": "To reach Second Normal Form, our tables must already satisfy First Normal Form. That means atomic values, no repeating groups, and properly identified records.",
+      "type": "continue",
+      "next": "review_2nf"
+    },
+
+    "review_2nf": {
+      "speaker": "Conductor",
+      "text": "Then comes the 2NF requirement: every non-key attribute must depend on the ENTIRE candidate key, not just part of it. We eliminate partial dependencies!",
+      "type": "continue",
+      "next": "review_composite"
+    },
+
+    "review_composite": {
+      "speaker": "Conductor",
+      "text": "Remember our enrollment example? StudentName depended only on StudentID, while CourseName depended only on CourseID. Separating Students, Courses, and Enrollments helped us fix those problems.",
+      "type": "continue",
+      "next": "review_shortcut"
+    },
+
+    "review_shortcut": {
+      "speaker": "Conductor",
+      "text": "And don't forget our shortcut! If a table is already in 1NF and all its candidate keys are simple, it automatically satisfies 2NF because partial dependencies cannot occur.",
+      "type": "continue",
+      "next": "normalization_progress"
+    },
+
+    "normalization_progress": {
+      "speaker": "Conductor",
+      "text": "We've come a long way from Unnormalized Station! Our tables are becoming smaller and better organized, but there's still another kind of dependency that can cause trouble.",
+      "type": "continue",
+      "next": "introduce_3nf"
+    },
+
+    "introduce_3nf": {
+      "speaker": "Conductor",
+      "text": "Our next destination is Third Normal Form Station, or 3NF. To get there, we'll investigate something called a TRANSITIVE DEPENDENCY!",
+      "type": "continue",
+      "next": "transitive_preview"
+    },
+
+    "transitive_preview": {
+      "speaker": "Conductor",
+      "text": "Imagine a student record containing StudentID, DepartmentID, and DepartmentName. StudentID determines DepartmentID, and DepartmentID determines DepartmentName. That creates an indirect dependency!",
+      "type": "continue",
+      "next": "ready_for_3nf"
+    },
+
+    "ready_for_3nf": {
+      "speaker": "Conductor",
+      "text": "Ready to head back into the conductor's cabin, {playerName}, and learn how to eliminate transitive dependencies?",
+      "type": "begin_training",
+      "buttonText": "🚂 Begin 3NF Training",
+      "nextFile": "3nf_training.json"
     }
   }
 }

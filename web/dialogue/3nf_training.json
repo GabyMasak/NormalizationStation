@@ -1,0 +1,201 @@
+{
+  "start": "welcome",
+
+  "dialogue": {
+    "welcome": {
+      "speaker": "Conductor",
+      "text": "Welcome back to the conductor's cabin, {playerName}! You've reached Second Normal Form, and now we're preparing for our next destination: Third Normal Form Station!",
+      "type": "continue",
+      "background": "images/conductor_cabin.png",
+      "next": "review"
+    },
+
+    "review": {
+      "speaker": "Conductor",
+      "text": "Second Normal Form eliminated partial dependencies. But some tables can still contain unnecessary duplication when one non-key attribute determines another non-key attribute.",
+      "type": "continue",
+      "next": "definition"
+    },
+
+    "definition": {
+      "speaker": "Conductor",
+      "text": "This is called a TRANSITIVE DEPENDENCY. It happens when a non-key attribute depends indirectly on a key through another non-key attribute.",
+      "type": "continue",
+      "next": "example"
+    },
+
+    "example": {
+      "speaker": "Conductor",
+      "text": "Look at this Students table. Each student belongs to a department, and each department has a name.",
+      "type": "continue",
+      "table": "students_bad",
+      "next": "dependency_one"
+    },
+
+    "dependency_one": {
+      "speaker": "Conductor",
+      "text": "StudentID determines DepartmentID because each student belongs to one department. We write this as StudentID → DepartmentID.",
+      "type": "continue",
+      "table": "students_bad",
+      "next": "dependency_two"
+    },
+
+    "dependency_two": {
+      "speaker": "Conductor",
+      "text": "DepartmentID determines DepartmentName. We write this as DepartmentID → DepartmentName.",
+      "type": "continue",
+      "table": "students_bad",
+      "next": "dependency_three"
+    },
+
+    "dependency_three": {
+      "speaker": "Conductor",
+      "text": "Put those together and StudentID indirectly determines DepartmentName through DepartmentID. That's our transitive dependency!",
+      "type": "continue",
+      "table": "students_bad",
+      "next": "problem"
+    },
+
+    "problem": {
+      "speaker": "Conductor",
+      "text": "Imagine the Computer Science department changes its name. We'd have to update every student record belonging to that department. Miss one, and the database could contain inconsistent department names!",
+      "type": "continue",
+      "table": "students_bad",
+      "next": "challenge_intro"
+    },
+
+    "challenge_intro": {
+      "speaker": "Conductor",
+      "text": "Let's see whether you can identify the attribute responsible for the transitive dependency!",
+      "type": "continue",
+      "next": "column_challenge"
+    },
+
+    "column_challenge": {
+      "speaker": "Conductor",
+      "text": "Click the column header containing information that depends on DepartmentID rather than directly on StudentID.",
+      "type": "column_selection",
+      "table": "students_challenge",
+      "question": "Which non-key column is transitively dependent on StudentID?",
+      "next": "column_success"
+    },
+
+    "column_success": {
+      "speaker": "Conductor",
+      "text": "Excellent! DepartmentName depends on DepartmentID, not directly on StudentID. Now let's fix the table!",
+      "type": "continue",
+      "next": "decomposition_challenge"
+    },
+
+    "decomposition_challenge": {
+      "speaker": "Conductor",
+      "text": "Which design correctly removes the transitive dependency while preserving the relationship between students and departments?",
+      "type": "table_choice",
+      "question": "Choose the best 3NF design.",
+      "options": [
+        {
+          "label": "Option A: Keep everything together",
+          "description": "Students(StudentID, StudentName, DepartmentID, DepartmentName)",
+          "correct": false,
+          "feedback": "This still stores DepartmentName repeatedly in the Students table."
+        },
+        {
+          "label": "Option B: Separate Students and Departments",
+          "description": "Students(StudentID, StudentName, DepartmentID); Departments(DepartmentID, DepartmentName)",
+          "correct": true,
+          "feedback": "Correct! DepartmentName is stored once per department, and Students references Departments through DepartmentID."
+        },
+        {
+          "label": "Option C: Remove DepartmentID",
+          "description": "Students(StudentID, StudentName, DepartmentName)",
+          "correct": false,
+          "feedback": "This removes the department identifier but still repeats DepartmentName across student records."
+        }
+      ],
+      "next": "show_students"
+    },
+
+    "show_students": {
+      "speaker": "Conductor",
+      "text": "Our new Students table stores each student's information and DepartmentID. DepartmentID acts as a foreign key connecting students to departments.",
+      "type": "continue",
+      "table": "students_good",
+      "next": "show_departments"
+    },
+
+    "show_departments": {
+      "speaker": "Conductor",
+      "text": "Our Departments table stores each department's name only once, using DepartmentID as its primary key.",
+      "type": "continue",
+      "table": "departments_good",
+      "next": "training_complete"
+    },
+
+    "training_complete": {
+      "speaker": "Conductor",
+      "text": "Outstanding work, {playerName}! You've identified a transitive dependency and learned how to eliminate it. You're well on your way to Third Normal Form!",
+      "type": "end"
+    }
+  },
+
+  "tables": {
+    "students_bad": {
+      "columns": [
+        "StudentID (PK)",
+        "StudentName",
+        "DepartmentID",
+        "DepartmentName"
+      ],
+      "rows": [
+        ["101", "Alex", "D01", "Computer Science"],
+        ["102", "Jordan", "D02", "Mathematics"],
+        ["103", "Taylor", "D01", "Computer Science"],
+        ["104", "Morgan", "D03", "Information Systems"]
+      ],
+      "invalidColumns": [3]
+    },
+
+    "students_challenge": {
+      "columns": [
+        "StudentID (PK)",
+        "StudentName",
+        "DepartmentID",
+        "DepartmentName"
+      ],
+      "rows": [
+        ["201", "Casey", "D01", "Computer Science"],
+        ["202", "Riley", "D02", "Mathematics"],
+        ["203", "Jamie", "D01", "Computer Science"]
+      ],
+      "correctColumns": [3]
+    },
+
+    "students_good": {
+      "columns": [
+        "StudentID (PK)",
+        "StudentName",
+        "DepartmentID (FK)"
+      ],
+      "rows": [
+        ["101", "Alex", "D01"],
+        ["102", "Jordan", "D02"],
+        ["103", "Taylor", "D01"],
+        ["104", "Morgan", "D03"]
+      ],
+      "validColumns": [0]
+    },
+
+    "departments_good": {
+      "columns": [
+        "DepartmentID (PK)",
+        "DepartmentName"
+      ],
+      "rows": [
+        ["D01", "Computer Science"],
+        ["D02", "Mathematics"],
+        ["D03", "Information Systems"]
+      ],
+      "validColumns": [0]
+    }
+  }
+}
