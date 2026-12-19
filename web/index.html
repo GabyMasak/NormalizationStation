@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NormalizationStation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main id="game-container">
+
+    <header id="game-title">
+        🚂 NormalizationStation
+    </header>
+
+    <img
+            id="conductor"
+            src="images/train_conductor.png"
+            alt="Train conductor"
+    >
+
+    <section id="dialogue-box">
+
+        <div id="speaker-name">
+            Conductor
+        </div>
+
+        <p id="dialogue-text"></p>
+
+        <div id="name-section" hidden>
+            <label for="player-name">
+                Your trainee name:
+            </label>
+
+            <input
+                    type="text"
+                    id="player-name"
+                    maxlength="30"
+                    placeholder="Enter your name"
+            >
+
+            <button id="name-submit">
+                Confirm Name
+            </button>
+        </div>
+
+        <div id="choice-section" hidden>
+<!--            <button id="yes-button">-->
+<!--                Yes-->
+<!--            </button>-->
+
+<!--            <button id="no-button">-->
+<!--                No-->
+<!--            </button>-->
+        </div>
+
+        <button id="continue-button">
+            Continue ➜
+        </button>
+
+    </section>
+
+</main>
+
+<script src="js/game.js"></script>
+
+</body>
+</html>

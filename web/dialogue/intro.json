@@ -1,0 +1,70 @@
+{
+  "start": "welcome",
+  "dialogue": {
+    "welcome": {
+      "speaker": "Conductor",
+      "text": "All aboard the Normalization Express! Welcome to NormalizationStation, where messy database tables get back on track!",
+      "type": "continue",
+      "next": "introduction"
+    },
+
+    "introduction": {
+      "speaker": "Conductor",
+      "text": "I'm your conductor, and I'll be guiding you through your training. But first, what should I call you?",
+      "type": "name_input",
+      "next": "greeting"
+    },
+
+    "greeting": {
+      "speaker": "Conductor",
+      "text": "Pleasure to meet you, {playerName}! Before we leave the station, I have one important question.",
+      "type": "continue",
+      "next": "normalization_question"
+    },
+
+    "normalization_question": {
+      "speaker": "Conductor",
+      "text": "Do you know why normalization is important for relational database tables?",
+      "type": "choice",
+      "choices": [
+        {
+          "text": "Yes",
+          "value": true,
+          "next": "yes_response"
+        },
+        {
+          "text": "No",
+          "value": false,
+          "next": "no_response"
+        }
+      ]
+    },
+
+    "yes_response": {
+      "speaker": "Conductor",
+      "text": "Excellent, {playerName}! Then you probably know that normalization helps reduce duplicate data and prevents inconsistencies. Let's put that knowledge to work!",
+      "type": "continue",
+      "next": "training_start"
+    },
+
+    "no_response": {
+      "speaker": "Conductor",
+      "text": "No worries, {playerName}! That's exactly why you're here. Normalization helps organize database tables, reduce unnecessary duplication, and keep information consistent. We'll learn together!",
+      "type": "continue",
+      "next": "training_start"
+    },
+
+    "training_start": {
+      "speaker": "Conductor",
+      "text": "Your training journey is about to begin, {playerName}! Our first stop will be the First Normal Form station.",
+      "type": "continue",
+      "next": "intro_complete"
+    },
+
+    "intro_complete": {
+      "speaker": "Conductor",
+      "text": "All aboard! Next stop: First Normal Form!",
+      "type": "end"
+    }
+  }
+}
