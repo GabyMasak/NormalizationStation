@@ -192,12 +192,57 @@
       "speaker": "Conductor",
       "text": "Outstanding work, {playerName}! You've learned how to identify functional dependencies, recognize partial dependencies, and reorganize tables to satisfy Second Normal Form!",
       "type": "continue",
+      "next": "shortcut_introduction"
+    },
+
+    "shortcut_introduction": {
+      "speaker": "Conductor",
+      "text": "Before we arrive at Second Normal Form Station, I've got a little railway secret to share with you. Did you know there's a shortcut between 1NF and 2NF?",
+      "type": "continue",
+      "next": "shortcut_map"
+    },
+
+    "shortcut_map": {
+      "speaker": "Conductor",
+      "text": "Take a look at this special route on our map! It shows how some tables can travel straight from First Normal Form to Second Normal Form without additional changes.",
+      "type": "show_image",
+      "image": "images/map_platform_shortcut.png",
+      "imageTitle": "The Simple Primary Key Shortcut",
+      "next": "shortcut_explanation"
+    },
+
+    "shortcut_explanation": {
+      "speaker": "Conductor",
+      "text": "Here's the secret! Second Normal Form requires us to eliminate partial dependencies. But if a table has a simple, single-column key, there's no smaller part of that key for a non-key attribute to depend on!",
+      "type": "continue",
+      "next": "shortcut_example"
+    },
+
+    "shortcut_example": {
+      "speaker": "Conductor",
+      "text": "Imagine a Students table with StudentID as its only candidate key. If the table already satisfies 1NF, it automatically satisfies 2NF too! No partial dependency is possible.",
+      "type": "continue",
+      "table": "simple_key_shortcut",
+      "next": "shortcut_caution"
+    },
+
+    "shortcut_caution": {
+      "speaker": "Conductor",
+      "text": "One important detail, trainee: this shortcut works when ALL candidate keys are simple. If another candidate key uses multiple columns, we still need to check for partial dependencies.",
+      "type": "continue",
+      "next": "shortcut_summary"
+    },
+
+    "shortcut_summary": {
+      "speaker": "Conductor",
+      "text": "And remember, reaching 2NF doesn't mean our database is fully normalized! We may still have other dependency problems to solve at Third Normal Form Station.",
+      "type": "continue",
       "next": "departure"
     },
 
     "departure": {
       "speaker": "Conductor",
-      "text": "You've earned your ticket to Second Normal Form Station! All aboard, trainee! Let's get this train moving!",
+      "text": "You've earned your ticket to Second Normal Form Station, {playerName}! All aboard! Let's get this train moving!",
       "type": "depart_station",
       "buttonText": "🚂 Arrive at 2NF Station",
       "station": "2nf",
@@ -282,6 +327,20 @@
         ["103", "DB201", "B"]
       ],
       "validColumns": [0, 1]
+    },
+
+    "simple_key_shortcut": {
+      "columns": [
+        "StudentID (PK)",
+        "StudentName",
+        "Major"
+      ],
+      "rows": [
+        ["101", "Alex", "Computer Science"],
+        ["102", "Jordan", "Information Systems"],
+        ["103", "Taylor", "Cybersecurity"]
+      ],
+      "validColumns": [0]
     }
   }
 }

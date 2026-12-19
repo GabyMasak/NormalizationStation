@@ -545,3 +545,19 @@ input:focus-visible {
 #training-actions button {
     white-space: normal;
 }
+
+/* ==================================
+   LESSON IMAGE VIEWER
+================================== */
+#lesson-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 950px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+#lesson-image-view {
+    width: 100%;
+}

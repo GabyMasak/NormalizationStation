@@ -87,6 +87,12 @@ const trainingActions =
 const actionButton =
     document.getElementById("action-button");
 
+const lessonImageView =
+    document.getElementById("lesson-image-view");
+
+const lessonImage =
+    document.getElementById("lesson-image");
+
 const stationPositions = {
 
     unnorm: {
@@ -288,6 +294,10 @@ function showNode(nodeId) {
             actionButton.onclick = () =>
                 beginTraining(node);
             break;
+
+        case "show_image":
+            showLessonImage(node);
+            break;
     }
 }
 
@@ -368,6 +378,7 @@ function openMap() {
     updateMapMarker();
     toolOverlay.hidden = false;
     backButton.focus();
+    lessonImageView.hidden = true;
 }
 
 function openReference() {
@@ -377,12 +388,22 @@ function openReference() {
     referenceView.hidden = false;
     toolOverlay.hidden = false;
     backButton.focus();
+    lessonImageView.hidden = true;
 }
 
 function closeTool() {
     toolOverlay.hidden = true;
     mapView.hidden = true;
     referenceView.hidden = true;
+    lessonImageView.hidden = true;
+    // If this was a lesson image,
+    // advance the dialogue after closing it.
+    if (
+        currentNode &&
+        currentNode.type === "show_image"
+    ) {
+        showNode(currentNode.next);
+    }
 }
 
 function renderTrainingTable(tableId) {
@@ -838,6 +859,19 @@ function checkTableChoice(option, node) {
     }
 }
 
+function showLessonImage(node) {
+    toolTitle.textContent =
+        node.imageTitle || "Lesson Image";
+    lessonImage.src =
+        node.image;
+    lessonImage.alt =
+        node.imageTitle || "Lesson illustration";
+    mapView.hidden = true;
+    referenceView.hidden = true;
+    lessonImageView.hidden = false;
+    toolOverlay.hidden = false;
+    backButton.focus();
+}
 
 // Event listeners
 
