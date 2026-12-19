@@ -1,0 +1,91 @@
+{
+  "start": "arrival",
+
+  "dialogue": {
+    "arrival": {
+      "speaker": "Conductor",
+      "text": "We've arrived, {playerName}! Welcome to Third Normal Form Station! You've learned how to eliminate transitive dependencies. That's quite an accomplishment!",
+      "type": "continue",
+      "background": "images/platform_3NF.png",
+      "next": "celebration"
+    },
+
+    "celebration": {
+      "speaker": "Conductor",
+      "text": "Look how far you've traveled! We started at Unnormalized Station, organized our tables into 1NF, eliminated partial dependencies to reach 2NF, and now we've tackled transitive dependencies!",
+      "type": "continue",
+      "next": "review_3nf"
+    },
+
+    "review_3nf": {
+      "speaker": "Conductor",
+      "text": "Let's review! To reach Third Normal Form, a table must already satisfy Second Normal Form and eliminate problematic transitive dependencies involving non-key attributes.",
+      "type": "continue",
+      "next": "review_example"
+    },
+
+    "review_example": {
+      "speaker": "Conductor",
+      "text": "Remember our Students table? StudentID determined DepartmentID, and DepartmentID determined DepartmentName. That meant DepartmentName depended indirectly on StudentID!",
+      "type": "continue",
+      "next": "review_solution"
+    },
+
+    "review_solution": {
+      "speaker": "Conductor",
+      "text": "We solved that problem by creating separate Students and Departments tables. DepartmentID became the link between them, and each department's name could be stored in one place!",
+      "type": "continue",
+      "next": "normalization_progress"
+    },
+
+    "normalization_progress": {
+      "speaker": "Conductor",
+      "text": "Our database tables are looking much better! But here's something interesting: even a table that satisfies Third Normal Form can sometimes have dependency problems.",
+      "type": "continue",
+      "next": "introduce_bcnf"
+    },
+
+    "introduce_bcnf": {
+      "speaker": "Conductor",
+      "text": "That's why our final destination is Boyce-Codd Normal Form, or BCNF! Think of it as a stricter version of Third Normal Form.",
+      "type": "continue",
+      "next": "bcnf_definition"
+    },
+
+    "bcnf_definition": {
+      "speaker": "Conductor",
+      "text": "BCNF has one important rule: for every non-trivial functional dependency, the attribute or group of attributes doing the determining must be a SUPERKEY!",
+      "type": "continue",
+      "next": "determinant_intro"
+    },
+
+    "determinant_intro": {
+      "speaker": "Conductor",
+      "text": "The attributes on the left side of a functional dependency are called the DETERMINANT. For example, in StudentID → StudentName, StudentID is the determinant.",
+      "type": "continue",
+      "next": "superkey_intro"
+    },
+
+    "superkey_intro": {
+      "speaker": "Conductor",
+      "text": "A superkey is any column or combination of columns that uniquely identifies every row. A candidate key is a minimal superkey, meaning it has no unnecessary columns.",
+      "type": "continue",
+      "next": "bcnf_preview"
+    },
+
+    "bcnf_preview": {
+      "speaker": "Conductor",
+      "text": "At BCNF Station, we'll investigate tables where a determinant isn't a superkey. We'll learn how to spot those situations and reorganize the tables to fix them!",
+      "type": "continue",
+      "next": "ready_for_bcnf"
+    },
+
+    "ready_for_bcnf": {
+      "speaker": "Conductor",
+      "text": "What do you say, {playerName}? Ready to return to the conductor's cabin and begin your final training challenge?",
+      "type": "begin_training",
+      "buttonText": "🚂 Begin BCNF Training",
+      "nextFile": "bcnf_training.json"
+    }
+  }
+}

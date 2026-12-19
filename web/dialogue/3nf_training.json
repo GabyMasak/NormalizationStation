@@ -133,8 +133,18 @@
 
     "training_complete": {
       "speaker": "Conductor",
-      "text": "Outstanding work, {playerName}! You've identified a transitive dependency and learned how to eliminate it. You're well on your way to Third Normal Form!",
-      "type": "end"
+      "text": "Outstanding work, {playerName}! You've identified transitive dependencies and learned how to eliminate them by separating information into related tables. You've earned your ticket to Third Normal Form Station!",
+      "type": "continue",
+      "next": "departure"
+    },
+
+    "departure": {
+      "speaker": "Conductor",
+      "text": "All aboard! Our next stop is Third Normal Form Station. Ready to see how far you've come?",
+      "type": "depart_station",
+      "buttonText": "🚂 Arrive at 3NF Station",
+      "station": "3nf",
+      "nextFile": "station_3nf.json"
     }
   },
 

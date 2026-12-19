@@ -1,0 +1,40 @@
+{
+  "start": "welcome",
+
+  "dialogue": {
+    "welcome": {
+      "speaker": "Conductor",
+      "text": "Welcome back to the conductor's cabin, {playerName}! You've made it all the way to Third Normal Form. Now it's time to prepare for our final destination: Boyce-Codd Normal Form!",
+      "type": "continue",
+      "background": "images/conductor_cabin.png",
+      "next": "review"
+    },
+
+    "review": {
+      "speaker": "Conductor",
+      "text": "Remember, Third Normal Form eliminates problematic dependencies involving non-key attributes. But some tables can still contain unusual functional dependencies that cause redundancy.",
+      "type": "continue",
+      "next": "bcnf_rule"
+    },
+
+    "bcnf_rule": {
+      "speaker": "Conductor",
+      "text": "BCNF strengthens our rules! Every determinant in a non-trivial functional dependency must be a superkey. If a determinant can't uniquely identify a record, we may have a BCNF violation.",
+      "type": "continue",
+      "next": "candidate_keys"
+    },
+
+    "candidate_keys": {
+      "speaker": "Conductor",
+      "text": "To investigate these problems, we'll need to examine candidate keys carefully. Remember, a candidate key is a minimal set of attributes that uniquely identifies a record.",
+      "type": "continue",
+      "next": "training_preview"
+    },
+
+    "training_preview": {
+      "speaker": "Conductor",
+      "text": "Our next challenge will involve students, subjects, and instructors. We'll discover how a table can satisfy 3NF but still violate BCNF!",
+      "type": "end"
+    }
+  }
+}
