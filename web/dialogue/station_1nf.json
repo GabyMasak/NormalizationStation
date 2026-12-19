@@ -73,7 +73,7 @@
       "type": "begin_training",
       "buttonText": "🚂 Begin 2NF Training",
       "background": "images/platform_1NF.png",
-      "nextFile": "training_2nf_intro.json"
+      "nextFile": "2nf_training.json"
     }
 
   }

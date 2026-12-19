@@ -212,12 +212,16 @@ function showNode(nodeId) {
     trainingFeedback.textContent = "";
     trainingActions.innerHTML = "";
     trainingInstructions.textContent = "";
+    selectedColumns.clear();
+    selectedCells.clear();
+
     if (node.table) {
         trainingPanel.hidden = false;
         trainingTitle.textContent =
-            node.type === "training_question"
-                ? "Primary Key Challenge"
-                : "Primary Key Training";
+            node.type === "training_question" ||
+            node.type === "column_selection"
+                ? "Database Challenge"
+                : "Database Training";
         renderTrainingTable(node.table);
     }
 

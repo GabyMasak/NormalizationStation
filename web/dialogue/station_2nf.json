@@ -1,0 +1,12 @@
+{
+  "start": "arrival",
+
+  "dialogue": {
+    "arrival": {
+      "speaker": "Conductor",
+      "text": "Welcome to Second Normal Form Station, {playerName}! You've successfully learned how to eliminate partial dependencies. Our next destination will be Third Normal Form Station!",
+      "type": "end",
+      "background": "images/conductor_cabin.png"
+    }
+  }
+}

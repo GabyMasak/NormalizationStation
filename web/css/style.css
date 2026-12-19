@@ -352,24 +352,19 @@ input:focus-visible {
     font-size: 23px;
 }
 
-#training-instructions {
-    line-height: 1.5;
-    margin-bottom: 14px;
+.training-table {
+    min-width: 480px;
 }
 
 #training-table-container {
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d4aa58 #17283b;
 }
 
-.training-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    background: #f7f4e9;
-    color: #222;
-
-    font-family: Arial, sans-serif;
+#training-instructions {
     font-size: 15px;
+    line-height: 1.5;
 }
 
 .training-table th,

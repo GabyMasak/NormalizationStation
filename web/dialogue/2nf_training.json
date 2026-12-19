@@ -1,0 +1,287 @@
+{
+  "start": "welcome",
+
+  "dialogue": {
+    "welcome": {
+      "speaker": "Conductor",
+      "text": "Welcome back to the conductor's cabin, {playerName}! You've conquered First Normal Form, but our journey is far from over!",
+      "type": "continue",
+      "background": "images/conductor_cabin.png",
+      "next": "review_1nf"
+    },
+
+    "review_1nf": {
+      "speaker": "Conductor",
+      "text": "Remember, our tables now have properly identified records, atomic values, and no repeating groups. But even a table in First Normal Form can contain unnecessary duplication!",
+      "type": "continue",
+      "next": "introduce_2nf"
+    },
+
+    "introduce_2nf": {
+      "speaker": "Conductor",
+      "text": "To reach Second Normal Form, or 2NF, we must eliminate something called PARTIAL DEPENDENCIES. Before we tackle those, let's learn about functional dependencies!",
+      "type": "continue",
+      "next": "functional_dependency"
+    },
+
+    "functional_dependency": {
+      "speaker": "Conductor",
+      "text": "A functional dependency exists when knowing one attribute's value determines another attribute's value. For example, if each StudentID identifies exactly one student, knowing StudentID tells us that student's name.",
+      "type": "continue",
+      "table": "student_example",
+      "next": "dependency_notation"
+    },
+
+    "dependency_notation": {
+      "speaker": "Conductor",
+      "text": "Database designers write this relationship as StudentID → StudentName. The arrow means 'determines.' In other words, StudentID determines StudentName.",
+      "type": "continue",
+      "table": "student_example",
+      "next": "composite_review"
+    },
+
+    "composite_review": {
+      "speaker": "Conductor",
+      "text": "Remember composite primary keys? They use two or more columns together to identify a record. Look at this enrollment table. StudentID and CourseID form our composite primary key.",
+      "type": "continue",
+      "table": "enrollments_bad",
+      "next": "full_dependency"
+    },
+
+    "full_dependency": {
+      "speaker": "Conductor",
+      "text": "Now look at Grade. A student's grade depends on WHICH student AND WHICH course we're talking about. Neither StudentID nor CourseID alone determines the grade. That's a FULL dependency!",
+      "type": "continue",
+      "table": "enrollments_bad",
+      "next": "partial_dependency"
+    },
+
+    "partial_dependency": {
+      "speaker": "Conductor",
+      "text": "But StudentName is different! It depends only on StudentID. We don't need CourseID to determine a student's name. That means StudentName depends on only PART of our composite key!",
+      "type": "continue",
+      "table": "enrollments_bad",
+      "next": "course_dependency"
+    },
+
+    "course_dependency": {
+      "speaker": "Conductor",
+      "text": "CourseName has the same problem! It depends only on CourseID, not StudentID. These are called PARTIAL DEPENDENCIES, and they prevent our table from reaching 2NF.",
+      "type": "continue",
+      "table": "enrollments_bad",
+      "next": "why_problem"
+    },
+
+    "why_problem": {
+      "speaker": "Conductor",
+      "text": "Why does this matter? Imagine renaming a course. We'd have to update CourseName in every enrollment record! If we miss one, our database could contain conflicting information.",
+      "type": "continue",
+      "table": "enrollments_bad",
+      "next": "challenge_intro"
+    },
+
+    "challenge_intro": {
+      "speaker": "Conductor",
+      "text": "Time for some hands-on training, {playerName}! Let's see whether you can identify the columns causing these problems!",
+      "type": "continue",
+      "next": "column_challenge"
+    },
+
+    "column_challenge": {
+      "speaker": "Conductor",
+      "text": "Examine this enrollment table. Click the column headers that depend on only PART of the composite primary key. Don't select the primary key columns themselves!",
+      "type": "column_selection",
+      "table": "challenge_enrollments",
+      "question": "Select all non-key columns with partial dependencies.",
+      "next": "column_success"
+    },
+
+    "column_success": {
+      "speaker": "Conductor",
+      "text": "Excellent! StudentName depends only on StudentID, and CourseName depends only on CourseID. Grade depends on the full composite key, so it stays!",
+      "type": "continue",
+      "next": "dependency_question"
+    },
+
+    "dependency_question": {
+      "speaker": "Conductor",
+      "text": "Let's check your understanding. In our enrollment table, which attribute determines CourseName?",
+      "type": "training_question",
+      "table": "challenge_enrollments",
+      "question": "Which attribute determines CourseName?",
+      "answers": [
+        {
+          "text": "StudentID",
+          "correct": false,
+          "feedback": "Not quite! A student can enroll in several different courses."
+        },
+        {
+          "text": "CourseID",
+          "correct": true,
+          "feedback": "Correct! CourseID determines CourseName in our example."
+        },
+        {
+          "text": "StudentID and CourseID together",
+          "correct": false,
+          "feedback": "Both columns identify an enrollment, but CourseID alone is sufficient to determine CourseName."
+        }
+      ],
+      "next": "decomposition_intro"
+    },
+
+    "decomposition_intro": {
+      "speaker": "Conductor",
+      "text": "Now comes the exciting part! We can eliminate partial dependencies by separating information into smaller, related tables. Let's see if you can choose the right design!",
+      "type": "continue",
+      "next": "decomposition_challenge"
+    },
+
+    "decomposition_challenge": {
+      "speaker": "Conductor",
+      "text": "Which design correctly eliminates the partial dependencies while preserving student, course, and enrollment information?",
+      "type": "table_choice",
+      "question": "Choose the best 2NF design.",
+      "options": [
+        {
+          "label": "Option A: Keep everything together",
+          "description": "Enrollments(StudentID, CourseID, StudentName, CourseName, Grade)",
+          "correct": false,
+          "feedback": "This still contains partial dependencies. StudentName and CourseName are stored with every enrollment."
+        },
+        {
+          "label": "Option B: Separate students, courses, and enrollments",
+          "description": "Students(StudentID, StudentName); Courses(CourseID, CourseName); Enrollments(StudentID, CourseID, Grade)",
+          "correct": true,
+          "feedback": "Excellent! StudentName depends on StudentID, CourseName depends on CourseID, and Grade depends on the complete enrollment key."
+        },
+        {
+          "label": "Option C: Separate grades from student names",
+          "description": "Students(StudentID, StudentName, Grade); Courses(CourseID, CourseName)",
+          "correct": false,
+          "feedback": "This loses the relationship between each grade and its course. A grade belongs to a particular student-course enrollment."
+        }
+      ],
+      "next": "show_students"
+    },
+
+    "show_students": {
+      "speaker": "Conductor",
+      "text": "Let's examine our new tables! First, Students stores each student's name only once, using StudentID as its primary key.",
+      "type": "continue",
+      "table": "students_2nf",
+      "next": "show_courses"
+    },
+
+    "show_courses": {
+      "speaker": "Conductor",
+      "text": "Next, Courses stores each course's name only once, using CourseID as its primary key.",
+      "type": "continue",
+      "table": "courses_2nf",
+      "next": "show_enrollments"
+    },
+
+    "show_enrollments": {
+      "speaker": "Conductor",
+      "text": "Finally, Enrollments connects students and courses. Its composite primary key identifies each enrollment, while Grade depends on that complete key!",
+      "type": "continue",
+      "table": "enrollments_2nf",
+      "next": "training_complete"
+    },
+
+    "training_complete": {
+      "speaker": "Conductor",
+      "text": "Outstanding work, {playerName}! You've learned how to identify functional dependencies, recognize partial dependencies, and reorganize tables to satisfy Second Normal Form!",
+      "type": "continue",
+      "next": "departure"
+    },
+
+    "departure": {
+      "speaker": "Conductor",
+      "text": "You've earned your ticket to Second Normal Form Station! All aboard, trainee! Let's get this train moving!",
+      "type": "depart_station",
+      "buttonText": "🚂 Arrive at 2NF Station",
+      "station": "2nf",
+      "nextFile": "station_2nf.json"
+    }
+  },
+
+  "tables": {
+    "student_example": {
+      "columns": ["StudentID (PK)", "StudentName"],
+      "rows": [
+        ["101", "Alex"],
+        ["102", "Jordan"],
+        ["103", "Taylor"]
+      ],
+      "validColumns": [0]
+    },
+
+    "enrollments_bad": {
+      "columns": [
+        "StudentID (PK)",
+        "CourseID (PK)",
+        "StudentName",
+        "CourseName",
+        "Grade"
+      ],
+      "rows": [
+        ["101", "CS101", "Alex", "Programming", "A"],
+        ["101", "DB201", "Alex", "Databases", "B"],
+        ["102", "CS101", "Jordan", "Programming", "A"],
+        ["103", "DB201", "Taylor", "Databases", "B"]
+      ],
+      "invalidColumns": [2, 3]
+    },
+
+    "challenge_enrollments": {
+      "columns": [
+        "StudentID (PK)",
+        "CourseID (PK)",
+        "StudentName",
+        "CourseName",
+        "Grade"
+      ],
+      "rows": [
+        ["201", "CS101", "Morgan", "Programming", "A"],
+        ["201", "DB201", "Morgan", "Databases", "B"],
+        ["202", "CS101", "Casey", "Programming", "B"],
+        ["203", "DB201", "Riley", "Databases", "A"]
+      ],
+      "correctColumns": [2, 3]
+    },
+
+    "students_2nf": {
+      "columns": ["StudentID (PK)", "StudentName"],
+      "rows": [
+        ["101", "Alex"],
+        ["102", "Jordan"],
+        ["103", "Taylor"]
+      ],
+      "validColumns": [0]
+    },
+
+    "courses_2nf": {
+      "columns": ["CourseID (PK)", "CourseName"],
+      "rows": [
+        ["CS101", "Programming"],
+        ["DB201", "Databases"]
+      ],
+      "validColumns": [0]
+    },
+
+    "enrollments_2nf": {
+      "columns": [
+        "StudentID (PK, FK)",
+        "CourseID (PK, FK)",
+        "Grade"
+      ],
+      "rows": [
+        ["101", "CS101", "A"],
+        ["101", "DB201", "B"],
+        ["102", "CS101", "A"],
+        ["103", "DB201", "B"]
+      ],
+      "validColumns": [0, 1]
+    }
+  }
+}
