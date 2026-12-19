@@ -1,0 +1,193 @@
+{
+  "start": "pk_welcome",
+
+  "dialogue": {
+
+    "pk_welcome": {
+      "speaker": "Conductor",
+      "text": "Before we can reach First Normal Form Station, we need to make sure our tables have proper primary keys. Think of a primary key as a special identifier that helps us recognize each record!",
+      "type": "continue",
+      "next": "pk_unique"
+    },
+
+    "pk_unique": {
+      "speaker": "Conductor",
+      "text": "Our first rule is UNIQUENESS! Every primary key value must identify exactly one record. Look at this table. StudentID 102 appears twice, so it cannot be a valid primary key for these records!",
+      "type": "continue",
+      "table": "duplicate_pk",
+      "next": "pk_required"
+    },
+
+    "pk_required": {
+      "speaker": "Conductor",
+      "text": "Our second rule is REQUIRED VALUES! A primary key cannot contain NULL. NULL means a value is missing or unknown, and we cannot use that to identify a record.",
+      "type": "continue",
+      "table": "null_pk",
+      "next": "pk_simple"
+    },
+
+    "pk_simple": {
+      "speaker": "Conductor",
+      "text": "Now look at this table! StudentID contains no duplicates and no NULL values. Since only one column makes up the primary key, we call this a SIMPLE primary key.",
+      "type": "continue",
+      "table": "simple_pk",
+      "next": "pk_composite"
+    },
+
+    "pk_composite": {
+      "speaker": "Conductor",
+      "text": "Sometimes one column isn't enough! A COMPOSITE primary key uses two or more columns together. Here, StudentID and CourseID form the primary key. Either value may repeat individually, but the combination must be unique!",
+      "type": "continue",
+      "table": "composite_pk",
+      "next": "pk_challenge_intro"
+    },
+
+    "pk_challenge_intro": {
+      "speaker": "Conductor",
+      "text": "Time to put your knowledge to the test, {playerName}! I'll show you some tables. Your job is to decide whether each proposed primary key is valid. Get them right, and we'll be one step closer to First Normal Form Station!",
+      "type": "continue",
+      "next": "pk_challenge_1"
+    },
+
+    "pk_challenge_1": {
+      "speaker": "Conductor",
+      "text": "Take a look at this table. Is StudentID a valid primary key?",
+      "type": "training_question",
+      "table": "challenge_duplicate",
+      "question": "Is StudentID a valid primary key?",
+      "answers": [
+        {
+          "text": "Yes",
+          "correct": false,
+          "feedback": "Not quite! StudentID 202 appears twice. A primary key must be unique."
+        },
+        {
+          "text": "No",
+          "correct": true,
+          "feedback": "Correct! Duplicate values violate the uniqueness requirement."
+        }
+      ],
+      "next": "pk_challenge_2"
+    },
+
+    "pk_challenge_2": {
+      "speaker": "Conductor",
+      "text": "Here's another one. Can EmployeeID serve as the primary key?",
+      "type": "training_question",
+      "table": "challenge_null",
+      "question": "Is EmployeeID a valid primary key?",
+      "answers": [
+        {
+          "text": "Yes",
+          "correct": false,
+          "feedback": "Not quite! One EmployeeID is NULL. Primary keys cannot contain NULL values."
+        },
+        {
+          "text": "No",
+          "correct": true,
+          "feedback": "Exactly! Every primary key value must be present."
+        }
+      ],
+      "next": "pk_challenge_3"
+    },
+
+    "pk_challenge_3": {
+      "speaker": "Conductor",
+      "text": "Now for a composite key! Can StudentID and CourseID together serve as the primary key?",
+      "type": "training_question",
+      "table": "challenge_composite",
+      "question": "Is (StudentID, CourseID) a valid primary key?",
+      "answers": [
+        {
+          "text": "Yes",
+          "correct": true,
+          "feedback": "Excellent! Each StudentID and CourseID combination is unique, and neither column contains NULL."
+        },
+        {
+          "text": "No",
+          "correct": false,
+          "feedback": "Look carefully! StudentID repeats, but the StudentID and CourseID combinations are all unique."
+        }
+      ],
+      "next": "pk_training_complete"
+    },
+
+    "pk_training_complete": {
+      "speaker": "Conductor",
+      "text": "Outstanding work, {playerName}! You've demonstrated that you understand primary keys. Remember: UNIQUE and NOT NULL! You've earned your first training milestone!",
+      "type": "end"
+    }
+
+  },
+
+  "tables": {
+
+    "duplicate_pk": {
+      "columns": ["StudentID (PK)", "StudentName"],
+      "rows": [
+        ["101", "Alex"],
+        ["102", "Jordan"],
+        ["102", "Taylor"]
+      ],
+      "invalidCells": [[2, 0]]
+    },
+
+    "null_pk": {
+      "columns": ["StudentID (PK)", "StudentName"],
+      "rows": [
+        ["101", "Alex"],
+        ["NULL", "Jordan"],
+        ["103", "Taylor"]
+      ],
+      "invalidCells": [[1, 0]]
+    },
+
+    "simple_pk": {
+      "columns": ["StudentID (PK)", "StudentName"],
+      "rows": [
+        ["101", "Alex"],
+        ["102", "Jordan"],
+        ["103", "Taylor"]
+      ],
+      "validColumns": [0]
+    },
+
+    "composite_pk": {
+      "columns": ["StudentID (PK)", "CourseID (PK)", "Grade"],
+      "rows": [
+        ["101", "CS101", "A"],
+        ["101", "DB201", "B"],
+        ["102", "CS101", "A"]
+      ],
+      "validColumns": [0, 1]
+    },
+
+    "challenge_duplicate": {
+      "columns": ["StudentID (PK)", "StudentName"],
+      "rows": [
+        ["201", "Morgan"],
+        ["202", "Casey"],
+        ["202", "Riley"]
+      ]
+    },
+
+    "challenge_null": {
+      "columns": ["EmployeeID (PK)", "EmployeeName"],
+      "rows": [
+        ["501", "Sam"],
+        ["NULL", "Taylor"],
+        ["503", "Jamie"]
+      ]
+    },
+
+    "challenge_composite": {
+      "columns": ["StudentID (PK)", "CourseID (PK)", "Grade"],
+      "rows": [
+        ["301", "CS101", "A"],
+        ["301", "DB201", "B"],
+        ["302", "CS101", "A"]
+      ]
+    }
+
+  }
+}

@@ -318,3 +318,120 @@ input:focus-visible {
         width: 22%;
     }
 }
+
+/* ==================================
+   PRIMARY KEY TRAINING PANEL
+================================== */
+
+#training-panel {
+    position: absolute;
+
+    top: 145px;
+    right: 4%;
+
+    width: 58%;
+    max-height: 48%;
+
+    overflow-y: auto;
+
+    z-index: 4;
+
+    background: rgba(18, 35, 52, 0.96);
+
+    border: 3px solid #d4aa58;
+    border-radius: 16px;
+
+    padding: 18px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+#training-title {
+    color: #f6d27a;
+    margin: 0 0 12px;
+    font-size: 23px;
+}
+
+#training-instructions {
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+#training-table-container {
+    overflow-x: auto;
+}
+
+.training-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    background: #f7f4e9;
+    color: #222;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.training-table th,
+.training-table td {
+    border: 1px solid #a4a4a4;
+    padding: 10px;
+    text-align: center;
+}
+
+.training-table th {
+    background: #244765;
+    color: white;
+}
+
+.training-table td.invalid {
+    background: #f5b7b1;
+    color: #7b1717;
+    font-weight: bold;
+}
+
+.training-table td.valid {
+    background: #b8e6c1;
+    color: #14552b;
+    font-weight: bold;
+}
+
+#training-feedback {
+    margin-top: 12px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+#training-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#training-actions button {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    #training-panel {
+        top: 130px;
+        right: 3%;
+        width: 94%;
+        max-height: 32%;
+        padding: 12px;
+    }
+
+    #training-title {
+        font-size: 18px;
+    }
+
+    .training-table {
+        font-size: 12px;
+    }
+
+    .training-table th,
+    .training-table td {
+        padding: 6px;
+    }
+}

@@ -64,6 +64,24 @@ const beginJourneyButton =
 const gameToolbar =
     document.getElementById("game-toolbar");
 
+const trainingPanel =
+    document.getElementById("training-panel");
+
+const trainingTitle =
+    document.getElementById("training-title");
+
+const trainingInstructions =
+    document.getElementById("training-instructions");
+
+const trainingTableContainer =
+    document.getElementById("training-table-container");
+
+const trainingFeedback =
+    document.getElementById("training-feedback");
+
+const trainingActions =
+    document.getElementById("training-actions");
+
 const stationPositions = {
 
     unnorm: {
@@ -164,6 +182,20 @@ function showNode(nodeId) {
     dialogueText.textContent =
         formatDialogue(node.text);
 
+    // Reset training panel for each node
+    trainingPanel.hidden = true;
+    trainingFeedback.textContent = "";
+    trainingActions.innerHTML = "";
+    trainingInstructions.textContent = "";
+    if (node.table) {
+        trainingPanel.hidden = false;
+        trainingTitle.textContent =
+            node.type === "training_question"
+                ? "Primary Key Challenge"
+                : "Primary Key Training";
+        renderTrainingTable(node.table);
+    }
+
     // Hide all interaction controls
     continueButton.hidden = true;
     nameSection.hidden = true;
@@ -195,6 +227,9 @@ function showNode(nodeId) {
             beginJourneyButton.hidden = false;
             break;
 
+        case "training_question":
+            showTrainingQuestion(node);
+            break;
     }
 
 }
@@ -291,6 +326,114 @@ function closeTool() {
     referenceView.hidden = true;
 }
 
+function renderTrainingTable(tableId) {
+    trainingTableContainer.innerHTML = "";
+    const tableData = dialogueData.tables?.[tableId];
+    if (!tableData) {
+        return;
+    }
+
+    const table =
+        document.createElement("table");
+
+    table.className = "training-table";
+    const headerRow =
+        document.createElement("tr");
+
+    tableData.columns.forEach(column => {
+        const th =
+            document.createElement("th");
+        th.textContent = column;
+        headerRow.appendChild(th);
+    });
+
+    const thead =
+        document.createElement("thead");
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody =
+        document.createElement("tbody");
+
+    tableData.rows.forEach((row, rowIndex) => {
+        const tr =
+            document.createElement("tr");
+
+        row.forEach((value, columnIndex) => {
+            const td =
+                document.createElement("td");
+
+            td.textContent = value;
+            const isInvalid =
+                tableData.invalidCells?.some(
+                    ([r, c]) =>
+                        r === rowIndex &&
+                        c === columnIndex
+                );
+
+            const isValid =
+                tableData.validColumns?.includes(
+                    columnIndex
+                );
+
+            if (isInvalid) {
+                td.classList.add("invalid");
+            } else if (isValid) {
+                td.classList.add("valid");
+            }
+
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    trainingTableContainer.appendChild(table);
+}
+
+function showTrainingQuestion(node) {
+    trainingInstructions.textContent =
+        node.question;
+
+    trainingActions.innerHTML = "";
+    node.answers.forEach(answer => {
+        const button =
+            document.createElement("button");
+        button.textContent =
+            answer.text;
+
+        button.addEventListener(
+            "click",
+            () => checkTrainingAnswer(answer, node)
+        );
+        trainingActions.appendChild(button);
+    });
+}
+
+function checkTrainingAnswer(answer, node) {
+    trainingFeedback.textContent =
+        answer.feedback;
+    if (answer.correct) {
+        trainingFeedback.style.color =
+            "#8be9a0";
+        trainingActions.innerHTML = "";
+        const nextButton =
+            document.createElement("button");
+        nextButton.textContent =
+            "Continue ➜";
+        nextButton.addEventListener(
+            "click",
+            () => showNode(node.next)
+        );
+        trainingActions.appendChild(nextButton);
+    } else {
+        trainingFeedback.style.color =
+            "#ffb3a7";
+    }
+}
+
 // Event listeners
 
 continueButton.addEventListener(
@@ -327,11 +470,20 @@ backButton.addEventListener(
     closeTool
 );
 
+// beginJourneyButton.addEventListener(
+//     "click",
+//     () => {
+//         currentStation = "1nf";
+//         showNode("journey_started");
+//     }
+// );
+
 beginJourneyButton.addEventListener(
     "click",
     () => {
-        currentStation = "1nf";
-        showNode("journey_started");
+        // Training takes place inside the cabin.
+        // Do not advance the station yet.
+        loadDialogue("primary_key_training.json");
     }
 );
 
