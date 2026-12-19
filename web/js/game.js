@@ -7,6 +7,7 @@ let dialogueData = null;
 let currentNode = null;
 // Current player location
 let currentStation = "unnorm";
+let selectedCells = new Set();
 
 const dialogueText =
     document.getElementById("dialogue-text");
@@ -113,9 +114,7 @@ const stationPositions = {
 
 // Load dialogue from JSON
 async function loadDialogue(filename) {
-
     try {
-
         const response = await fetch(
             `dialogue/${filename}`
         );
@@ -127,19 +126,19 @@ async function loadDialogue(filename) {
         }
 
         dialogueData = await response.json();
-
+        trainingPanel.hidden = true;
+        trainingFeedback.textContent = "";
+        trainingActions.innerHTML = "";
+        selectedCells.clear();
         showNode(dialogueData.start);
 
     } catch (error) {
-
         console.error(
             "Dialogue loading error:",
             error
         );
-
         dialogueText.textContent =
             "Unable to load dialogue.";
-
     }
 }
 
@@ -230,6 +229,10 @@ function showNode(nodeId) {
         case "training_question":
             showTrainingQuestion(node);
             break;
+
+        case "cell_selection":
+            showCellSelectionChallenge(node);
+            break;
     }
 
 }
@@ -238,7 +241,9 @@ function showNode(nodeId) {
 // Continue to next dialogue node
 
 function continueDialogue() {
-    if (currentNode.next) {
+    if (currentNode.nextFile) {
+        loadDialogue(currentNode.nextFile);
+    } else if (currentNode.next) {
         showNode(currentNode.next);
     }
 }
@@ -391,6 +396,159 @@ function renderTrainingTable(tableId) {
 
     table.appendChild(tbody);
     trainingTableContainer.appendChild(table);
+}
+
+function enableCellSelection() {
+    selectedCells.clear();
+    const cells = trainingTableContainer.querySelectorAll(
+        "tbody td"
+    );
+
+    cells.forEach((cell, index) => {
+        const rowIndex =
+            Math.floor(index / currentTableColumnCount());
+        const columnIndex =
+            index % currentTableColumnCount();
+
+        const cellKey =
+            `${rowIndex},${columnIndex}`;
+
+        cell.classList.add("selectable");
+        cell.tabIndex = 0;
+        cell.setAttribute("role", "button");
+        cell.setAttribute("aria-pressed", "false");
+        cell.setAttribute(
+            "aria-label",
+            `Row ${rowIndex + 1}, column ${columnIndex + 1}: ${cell.textContent}`
+        );
+
+        function toggleCell() {
+            if (selectedCells.has(cellKey)) {
+                selectedCells.delete(cellKey);
+                cell.classList.remove("selected");
+                cell.setAttribute("aria-pressed", "false");
+            } else {
+                selectedCells.add(cellKey);
+                cell.classList.add("selected");
+                cell.setAttribute("aria-pressed", "true");
+            }
+        }
+
+        cell.addEventListener(
+            "click",
+            toggleCell
+        );
+
+        cell.addEventListener(
+            "keydown",
+            event => {
+                if (event.key === "Enter" ||
+                    event.key === " ") {
+                    event.preventDefault();
+                    toggleCell();
+                }
+            }
+        );
+
+    });
+}
+
+function currentTableColumnCount() {
+    return trainingTableContainer.querySelectorAll(
+        "thead th"
+    ).length;
+}
+function showCellSelectionChallenge(node) {
+    trainingInstructions.textContent =
+        node.question;
+    trainingActions.innerHTML = "";
+    selectedCells.clear();
+    enableCellSelection();
+    const checkButton =
+        document.createElement("button");
+    checkButton.textContent =
+        "Check Answers";
+    checkButton.addEventListener(
+        "click",
+        () => checkCellSelections(node)
+    );
+    trainingActions.appendChild(checkButton);
+}
+
+function checkCellSelections(node) {
+    const tableData =
+        dialogueData.tables[node.table];
+    const correctCells = new Set(
+        tableData.correctCells.map(
+            ([row, col]) => `${row},${col}`
+        )
+    );
+
+    const allCorrect =
+        selectedCells.size === correctCells.size &&
+        [...selectedCells].every(
+            cell => correctCells.has(cell)
+        );
+
+    const cells =
+        trainingTableContainer.querySelectorAll(
+            "tbody td"
+        );
+
+    const columnCount =
+        currentTableColumnCount();
+
+    cells.forEach((cell, index) => {
+        const row =
+            Math.floor(index / columnCount);
+
+        const col =
+            index % columnCount;
+
+        const key = `${row},${col}`;
+        cell.classList.remove(
+            "correct-selection",
+            "incorrect-selection"
+        );
+
+        if (selectedCells.has(key)) {
+            if (correctCells.has(key)) {
+                cell.classList.add(
+                    "correct-selection"
+                );
+            } else {
+                cell.classList.add(
+                    "incorrect-selection"
+                );
+            }
+        }
+    });
+
+    if (allCorrect) {
+        trainingFeedback.textContent =
+            "Excellent! You identified every atomicity violation!";
+        trainingFeedback.style.color =
+            "#8be9a0";
+        trainingActions.innerHTML = "";
+        const nextButton =
+            document.createElement("button");
+        nextButton.textContent =
+            "Continue ➜";
+        nextButton.addEventListener(
+            "click",
+            () => showNode(node.next)
+        );
+
+        trainingActions.appendChild(nextButton);
+
+    } else {
+        trainingFeedback.textContent =
+            "Not quite! Review the highlighted cells. " +
+            "Look for cells containing multiple separate values, " +
+            "then adjust your selections and try again.";
+        trainingFeedback.style.color =
+            "#ffb3a7";
+    }
 }
 
 function showTrainingQuestion(node) {

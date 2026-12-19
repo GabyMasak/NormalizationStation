@@ -114,8 +114,9 @@
 
     "pk_training_complete": {
       "speaker": "Conductor",
-      "text": "Outstanding work, {playerName}! You've demonstrated that you understand primary keys. Remember: UNIQUE and NOT NULL! You've earned your first training milestone!",
-      "type": "end"
+      "text": "Outstanding work, {playerName}! You've demonstrated that you understand primary keys. Remember: UNIQUE and NOT NULL! Now let's move on to atomicity!",
+      "type": "continue",
+      "nextFile": "atomicity_training.json"
     }
 
   },

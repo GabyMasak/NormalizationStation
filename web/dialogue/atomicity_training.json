@@ -1,0 +1,112 @@
+{
+  "start": "atomicity_welcome",
+  "dialogue": {
+    "atomicity_welcome": {
+      "speaker": "Conductor",
+      "text": "Wonderful work with primary keys, {playerName}! Now let's tackle another important requirement of First Normal Form: ATOMICITY!",
+      "type": "continue",
+      "next": "atomicity_definition"
+    },
+    "atomicity_definition": {
+      "speaker": "Conductor",
+      "text": "Atomicity means each cell should contain one value, not a collection or list of separate values. Think of it as giving every passenger their own ticket instead of cramming several passengers onto one seat!",
+      "type": "continue",
+      "next": "atomicity_example_bad"
+    },
+    "atomicity_example_bad": {
+      "speaker": "Conductor",
+      "text": "Look at this Students table. Alex is enrolled in two courses, but both course codes are stored in one cell! That's a violation of atomicity.",
+      "type": "continue",
+      "table": "bad_courses",
+      "next": "atomicity_example_good"
+    },
+    "atomicity_example_good": {
+      "speaker": "Conductor",
+      "text": "Much better! Now each enrollment has its own row, and each CourseID cell contains just one course. Notice that StudentID repeats, so this enrollment table uses StudentID and CourseID together as its primary key.",
+      "type": "continue",
+      "table": "good_courses",
+      "next": "atomicity_phone_example"
+    },
+    "atomicity_phone_example": {
+      "speaker": "Conductor",
+      "text": "Here's another example. Jordan has two phone numbers stored together in one cell. If we need to manage each phone number separately, that's a problem!",
+      "type": "continue",
+      "table": "bad_phones",
+      "next": "atomicity_challenge_intro"
+    },
+    "atomicity_challenge_intro": {
+      "speaker": "Conductor",
+      "text": "Now it's your turn, trainee! I'm going to show you a table containing several atomicity violations. Click every cell that contains multiple separate values. When you're finished, press Check Answers!",
+      "type": "continue",
+      "next": "atomicity_cell_challenge"
+    },
+    "atomicity_cell_challenge": {
+      "speaker": "Conductor",
+      "text": "Inspect the table carefully, {playerName}. Select every cell that contains multiple values instead of one!",
+      "type": "cell_selection",
+      "table": "challenge_students",
+      "question": "Select every cell that violates atomicity.",
+      "next": "atomicity_challenge_success"
+    },
+    "atomicity_challenge_success": {
+      "speaker": "Conductor",
+      "text": "Excellent work! You've identified the cells that need attention. By separating those values appropriately, we can make the table easier to search, update, and maintain.",
+      "type": "continue",
+      "next": "atomicity_complete"
+    },
+    "atomicity_complete": {
+      "speaker": "Conductor",
+      "text": "You've mastered another important concept, {playerName}! Primary keys? Check! Atomic values? Check! Next, we'll investigate repeating groups before our train can depart for First Normal Form Station!",
+      "type": "end"
+    }
+  },
+  "tables": {
+    "bad_courses": {
+      "columns": ["StudentID (PK)", "StudentName", "Courses"],
+      "rows": [
+        ["101", "Alex", "CS101, DB201"],
+        ["102", "Jordan", "CS101"],
+        ["103", "Taylor", "DB201"]
+      ],
+      "invalidCells": [[0, 2]]
+    },
+    "good_courses": {
+      "columns": ["StudentID (PK)", "CourseID (PK)"],
+      "rows": [
+        ["101", "CS101"],
+        ["101", "DB201"],
+        ["102", "CS101"],
+        ["103", "DB201"]
+      ],
+      "validColumns": [0, 1]
+    },
+    "bad_phones": {
+      "columns": ["StudentID (PK)", "StudentName", "PhoneNumbers"],
+      "rows": [
+        ["101", "Alex", "555-1234"],
+        ["102", "Jordan", "555-5678, 555-9012"],
+        ["103", "Taylor", "555-3456"]
+      ],
+      "invalidCells": [[1, 2]]
+    },
+    "challenge_students": {
+      "columns": [
+        "StudentID (PK)",
+        "StudentName",
+        "Courses",
+        "PhoneNumbers"
+      ],
+      "rows": [
+        ["201", "Morgan", "CS101, DB201", "555-1111"],
+        ["202", "Casey", "CS101", "555-2222, 555-3333"],
+        ["203", "Riley", "DB201, CS301", "555-4444"],
+        ["204", "Jamie", "CS301", "555-5555"]
+      ],
+      "correctCells": [
+        [0, 2],
+        [1, 3],
+        [2, 2]
+      ]
+    }
+  }
+}

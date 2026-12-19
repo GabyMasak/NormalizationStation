@@ -435,3 +435,41 @@ input:focus-visible {
         padding: 6px;
     }
 }
+
+/* ==================================
+   ATOMICITY CELL SELECTION
+================================== */
+
+.training-table td.selectable {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.training-table td.selectable:hover {
+    background: #fff0b3;
+}
+
+.training-table td.selected {
+    background: #f6d27a;
+    color: #202020;
+
+    outline: 3px solid #d48b00;
+    outline-offset: -3px;
+
+    font-weight: bold;
+}
+
+.training-table td.correct-selection {
+    background: #a8e6b0;
+    color: #14552b;
+}
+
+.training-table td.incorrect-selection {
+    background: #f5b7b1;
+    color: #7b1717;
+}
+
+.training-table td.selectable:focus-visible {
+    outline: 3px solid #1d77cf;
+    outline-offset: -3px;
+}
