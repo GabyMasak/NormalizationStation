@@ -40,7 +40,7 @@
 
     "review_shortcut": {
       "speaker": "Conductor",
-      "text": "And don't forget our shortcut! If a table is already in 1NF and all its candidate keys are simple, it automatically satisfies 2NF because partial dependencies cannot occur.",
+      "text": "And don't forget our shortcut! If a table is already in 1NF and its primary key is simple, it automatically satisfies 2NF because partial dependencies cannot occur.",
       "type": "continue",
       "next": "normalization_progress"
     },
@@ -61,7 +61,7 @@
 
     "transitive_preview": {
       "speaker": "Conductor",
-      "text": "Imagine a student record containing StudentID, DepartmentID, and DepartmentName. StudentID determines DepartmentID, and DepartmentID determines DepartmentName. That creates an indirect dependency!",
+      "text": "Imagine a student record containing StudentID, DepartmentID, and DepartmentName. StudentID determines DepartmentID, and DepartmentID determines DepartmentName. That creates an indirect (transitive) dependency!",
       "type": "continue",
       "next": "ready_for_3nf"
     },

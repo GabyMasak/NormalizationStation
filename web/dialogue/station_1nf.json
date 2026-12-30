@@ -55,10 +55,106 @@
 
     "normalization_relationships": {
       "speaker": "Conductor",
-      "text": "But we don't want to lose information! Those smaller tables stay connected through relationships, often using primary keys and foreign keys. That helps us organize information without losing track of how everything fits together.",
+      "text": "But we don't want to lose information! Those smaller tables stay connected through relationships, often using primary keys and foreign keys--lets quickly explore the different keys that exist in relational databases.",
       "type": "continue",
+      "next": "keys_intro"
+    },
+
+    "keys_intro": {
+      "speaker": "Conductor",
+      "text": "We've already learned how PRIMARY KEYS identify records, {playerName}. But database designers have several other kinds of keys in their toolboxes!",
+      "type": "continue",
+      "next": "keys_superkey"
+    },
+
+    "keys_superkey": {
+      "speaker": "Conductor",
+      "text": "First up: SUPERKEYS! A superkey is any column, or combination of columns, that can uniquely identify a row in a table. For example, if StudentID is unique, then StudentID alone is a superkey. But StudentID combined with StudentName is ALSO a superkey!",
+      "type": "continue",
+      "figure": "keys_superkey",
+      "next": "keys_superkey_extra"
+    },
+
+    "keys_superkey_extra": {
+      "speaker": "Conductor",
+      "text": "Wait a minute! Why include StudentName if StudentID already identifies the student? Great question! A superkey can contain EXTRA columns that aren't needed for uniqueness. It still works, but it isn't necessarily the simplest choice.",
+      "type": "continue",
+      "figure": "keys_superkey_extra",
+      "next": "keys_candidate"
+    },
+
+    "keys_candidate": {
+      "speaker": "Conductor",
+      "text": "That's where CANDIDATE KEYS come in! A candidate key is a MINIMAL superkey. That means it uniquely identifies a row, but if you remove any column from it, it no longer guarantees uniqueness. In our Students table, StudentID and SchoolEmail could each be candidate keys if both are guaranteed unique and required.",
+      "type": "continue",
+      "figure": "keys_candidate",
+      "next": "keys_alternate"
+    },
+
+    "keys_alternate": {
+      "speaker": "Conductor",
+      "text": "We choose one candidate key to become the PRIMARY KEY. The remaining candidate keys are called ALTERNATE KEYS! If StudentID becomes our primary key, SchoolEmail is an alternate key. It's still a valid way to uniquely identify a student.",
+      "type": "continue",
+      "figure": "keys_alternate",
+      "next": "keys_natural"
+    },
+
+    "keys_natural": {
+      "speaker": "Conductor",
+      "text": "Now let's look at where keys come from! A NATURAL KEY uses information that already has meaning outside the database. For example, a student's existing email address might serve as a natural key as it is guaranteed to uniquely identify each student.",
+      "type": "continue",
+      "figure": "keys_natural",
+      "next": "keys_artificial"
+    },
+
+    "keys_artificial": {
+      "speaker": "Conductor",
+      "text": "But sometimes the information we collect doesn't give us a convenient, reliable identifier. That's when we can create an ARTIFICIAL KEY, also called a SURROGATE KEY! This is a new identifier created specifically for the database, such as an automatically generated StudentRecordID.",
+      "type": "continue",
+      "figure": "keys_artificial",
+      "next": "keys_artificial_example"
+    },
+
+    "keys_artificial_example": {
+      "speaker": "Conductor",
+      "text": "Imagine two students named Alex Smith. Their names won't reliably identify them! We could assign StudentRecordID values like 1001 and 1002. These artificial identifiers don't need to describe the students. Their job is simply to distinguish the records!",
+      "type": "continue",
+      "figure": "keys_artificial_example",
+      "next": "keys_composite_example"
+    },
+
+    "keys_composite_example": {
+      "speaker": "Conductor",
+      "text": "Remember COMPOSITE KEYS? Let's connect that idea to what we've learned! In an Enrollments table, StudentID alone may repeat, and CourseID alone may repeat. But together, StudentID and CourseID can form a candidate key, assuming each student can enroll in a particular course only once.",
+      "type": "continue",
+      "figure": "keys_composite",
+      "next": "keys_foreign"
+    },
+
+    "keys_foreign": {
+      "speaker": "Conductor",
+      "text": "Finally, FOREIGN KEYS! These help connect related tables. Our Enrollments table might contain StudentID and CourseID as foreign keys. StudentID references the Students table, while CourseID references the Courses table. That way, we can separate information without losing the relationships between records!",
+      "type": "continue",
+      "figure": "keys_foreign",
+      "next": "keys_foreign_example"
+    },
+
+    "keys_foreign_example": {
+      "speaker": "Conductor",
+      "text": "Here's something interesting! A column can play more than one role. In our Enrollments table, StudentID and CourseID can work TOGETHER as a composite primary key, while each column also serves as a foreign key referencing another table!",
+      "type": "continue",
+      "figure": "keys_relationships",
+      "next": "keys_summary"
+    },
+
+    "keys_summary": {
+      "speaker": "Conductor",
+      "text": "What a collection of keys! SUPERKEYS uniquely identify records, while CANDIDATE KEYS are minimal superkeys. ALTERNATE KEYS are candidates not selected as primary keys. NATURAL KEYS use meaningful existing information, ARTIFICIAL KEYS are created identifiers, COMPOSITE KEYS use multiple columns, and FOREIGN KEYS connect tables!",
+      "type": "continue",
+      "figure": "keys_summary",
       "next": "next_station_intro"
     },
+
 
     "next_station_intro": {
       "speaker": "Conductor",

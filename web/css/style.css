@@ -567,3 +567,37 @@ input:focus-visible {
     border: 2px solid #ffd700;
     box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
 }
+
+/* DATABASE KEY FIGURES */
+
+#key-figure-panel {
+    position: absolute;
+    top: 145px;
+    right: 4%;
+    width: 58%;
+    max-height: 48%;
+    overflow-y: auto;
+
+    z-index: 4;
+
+    background: rgba(18, 35, 52, 0.96);
+    border: 3px solid #d4aa58;
+    border-radius: 16px;
+
+    padding: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+#key-figure-content {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    #key-figure-panel {
+        top: 130px;
+        right: 3%;
+        width: 94%;
+        max-height: 32%;
+        padding: 12px;
+    }
+}

@@ -213,23 +213,16 @@
 
     "shortcut_explanation": {
       "speaker": "Conductor",
-      "text": "Here's the secret! Second Normal Form requires us to eliminate partial dependencies. But if a table has a simple, single-column key, there's no smaller part of that key for a non-key attribute to depend on!",
+      "text": "Here's the secret! Second Normal Form requires us to eliminate partial dependencies. But if a table has a simple (single-column) primary key, there's no smaller part of that key for a non-key attribute to depend on!",
       "type": "continue",
       "next": "shortcut_example"
     },
 
     "shortcut_example": {
       "speaker": "Conductor",
-      "text": "Imagine a Students table with StudentID as its only candidate key. If the table already satisfies 1NF, it automatically satisfies 2NF too! No partial dependency is possible.",
+      "text": "Imagine a Students table with StudentID as its only primary key. If the table already satisfies 1NF, it automatically satisfies 2NF too! No partial dependency is possible.",
       "type": "continue",
       "table": "simple_key_shortcut",
-      "next": "shortcut_caution"
-    },
-
-    "shortcut_caution": {
-      "speaker": "Conductor",
-      "text": "One important detail, trainee: this shortcut works when ALL candidate keys are simple. If another candidate key uses multiple columns, we still need to check for partial dependencies.",
-      "type": "continue",
       "next": "shortcut_summary"
     },
 

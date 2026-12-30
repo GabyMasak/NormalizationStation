@@ -217,6 +217,18 @@ function showNode(nodeId) {
     dialogueText.textContent =
         formatDialogue(node.text);
 
+    // Display the figure associated with this dialogue node.
+    const keyFigurePanel =
+        document.getElementById("key-figure-panel");
+
+    if (keyFigurePanel) {
+        keyFigurePanel.hidden = !node.figure;
+
+        if (node.figure) {
+            showKeyFigure(node.figure);
+        }
+    }
+
     // Reset training panel for each node
     trainingPanel.hidden = true;
     trainingFeedback.textContent = "";
